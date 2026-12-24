@@ -76,6 +76,7 @@
         <li>Bewahrt jede gespeicherte Konfiguration als Version auf, die du wiederherstellen kannst, und Parametervorlagen, die einen benannten Satz von Werten auf jede Instanz des Algos anwenden.</li>
         <li>Verfolgt Positionen, Pending Orders und Deals pro Bot und pro Konto, mit realisiertem P&amp;L, Trefferquote, Profit-Faktor und Risiko pro Trade.</li>
         <li>Startet Bots nach einem Neustart des Hosts oder von Docker wieder, wenn sie laufen sollten.</li>
+        <li>Merkt, wenn ein Bot zwar läuft, aber nicht mehr arbeitet: Bleibt sein regelmäßiges Lebenszeichen im Log aus, obwohl der Markt offen ist, bekommst du eine Meldung und auf Wunsch einen Neustart. Für Bots, die eines loggen.</li>
         <li>Stoppt mit einem Notstopp alles auf einem Konto: Bots gestoppt, Orders storniert, Positionen geschlossen. Immer mit Bestätigung, immer im Audit-Log.</li>
       </ul>
       <h2>Zwei Wege, einen Bot zu definieren</h2>
@@ -97,7 +98,7 @@
         <pre><code id="quick-start-command">docker run --rm -p 3000:3000 \
   -e MASTER_KEY="$(openssl rand -base64 32)" \
   -v wickwatch-data:/app/data \
-  ghcr.io/wickwatch/wickwatch:0.13.2</code></pre>
+  ghcr.io/wickwatch/wickwatch:0.14.0</code></pre>
         <button class="chip copy" type="button" data-copy="quick-start-command" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
         <span class="copied" role="status" data-copy-status></span>
       </div>
