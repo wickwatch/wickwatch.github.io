@@ -6,9 +6,10 @@ wickwatch watches and controls bots; it does not trade by itself, contains no st
 
 ## What it does
 
-- Overview of all accounts (balance, equity, today's P&L, open positions, pending orders) and all bot instances (status, uptime, last log line), with alerts for stopped, crashed or disconnected bots.
+- Overview of all accounts (balance, equity, today's P&L, open positions, pending orders) and all bot instances (status, uptime, last log line), with alerts for stopped, crashed, disconnected or silent bots.
+- Sign of life: an alert, and per instance a restart, when a bot that logs signs of life stays silent although its market is open.
 - Instances: start, stop, restart; create bots from an uploaded algo with a form built from its parameters; load and download `.cbotset` parameter files; every save is a version that can be restored; parameter templates.
-- Emergency stop per account: stops its bots, cancels its orders, closes its positions (with confirmation, audit-logged).
+- Emergency stop per account: stops its bots, cancels its orders, closes its positions (with confirmation, audit-logged). A bot created in wickwatch that could not be stopped is stopped again until it is down, with an alert meanwhile.
 - Prop challenges: profit target, daily loss, max drawdown (static, trailing, trailing on end-of-day balance), minimum trading days and duration; a warning before the firm closes an account that has gone too long without an executed trade; an optional loss guard runs the emergency stop before a limit is used up.
 - Schedules: pause bots on weekends, holidays and around economic news.
 - Notifications to Telegram, Slack, Discord or ntfy; heartbeat to services like Healthchecks.io.
