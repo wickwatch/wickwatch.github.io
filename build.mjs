@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 /** Where the site is served; becomes https://wickwatch.dev once the domain points here (then add a CNAME file). */
 const SITE_URL = "https://wickwatch.dev";
 /** The version the quick start pins. Raise it with each wickwatch release. */
-const VERSION = "0.14.1";
+const VERSION = "0.15.0";
 const REPO = "https://github.com/wickwatch/wickwatch";
 
 /** The topic pages: `slug` is the folder (the same in both languages), `key` the strings `topic.<key>.*` and the body in src/topics/. */
@@ -31,6 +31,8 @@ const ICONS = {
   terminal: '<path d="M5 7l4.5 4.5L5 16"/><path d="M12 17h7"/>',
   key: '<circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l8.5-8.5"/><path d="M16.5 7l2.5 2.5"/><path d="M14 9.5l2 2"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  chart: '<path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6"/>',
   clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
   monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   duplicate:
