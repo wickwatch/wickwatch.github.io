@@ -38,7 +38,7 @@
   "features.challenges.title": "Prop-Challenges",
   "features.challenges.text": "Profit-Ziel, Tagesverlust, Drawdown, Handelstage und Laufzeit pro Konto, mit Vorlagen für FTMO und The Trading Pit. Eine Warnung, bevor der Anbieter ein Konto schließt, das zu lange nicht gehandelt hat. Ein optionaler Schutz löst den Notstopp aus, bevor ein Limit ausgeschöpft ist.",
   "features.statistics.title": "Statistik",
-  "features.statistics.text": "Sieh, welcher Bot sich lohnt: geschlossene Trades aller Konten im Vergleich nach Bot, Instanz, Symbol, Konto, Wochentag oder Uhrzeit, mit Trefferquote, Profit-Faktor, R, Netto-Ergebnis, Drawdown und Serien. Gruppen mit wenigen Trades sind markiert, und alles lässt sich als CSV exportieren.",
+  "features.statistics.text": "Sieh, welcher Bot sich lohnt, und wann: geschlossene Trades aller Konten im Vergleich nach Bot, Instanz, Symbol, Konto, Richtung, Wochentag oder Uhrzeit, frei filterbar und als Heatmap. Mit Trefferquote, Profit-Faktor, R, Netto-Ergebnis, Drawdown und Serien. Ergebnisse aus wenigen Trades sind erkennbar, und alles lässt sich als CSV exportieren.",
   "features.schedules.title": "Zeitpläne",
   "features.schedules.text": "Bots am Wochenende, an Börsenfeiertagen und rund um Wirtschaftsnachrichten pausieren und danach wieder starten. Feiertagskalender für NYSE/Nasdaq, Xetra, London, Euronext, Tokio und Hongkong sind dabei; eigene kommen aus einer .ics-Datei dazu.",
   "features.security.title": "Von Haus aus sicher",

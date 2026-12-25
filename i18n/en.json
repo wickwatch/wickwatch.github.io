@@ -38,7 +38,7 @@
   "features.challenges.title": "Prop challenges",
   "features.challenges.text": "Profit target, daily loss, drawdown, trading days and duration per account, with templates for FTMO and The Trading Pit. A warning before the firm closes an account that has not traded for too long. An optional loss guard runs the emergency stop before a limit is used up.",
   "features.statistics.title": "Statistics",
-  "features.statistics.text": "See which bot pays off: closed trades of all accounts compared by bot, instance, symbol, account, weekday or time of day, with win rate, profit factor, R, net result, drawdown and streaks. Groups with few trades are marked, and everything exports as CSV.",
+  "features.statistics.text": "See which bot pays off, and when: closed trades of all accounts compared by bot, instance, symbol, account, direction, weekday or time of day, with filters for each and a heatmap. With win rate, profit factor, R, net result, drawdown and streaks. Results from few trades are easy to spot, and everything exports as CSV.",
   "features.schedules.title": "Schedules",
   "features.schedules.text": "Pause bots on weekends, on exchange holidays and around economic news, and start them again afterwards. Holiday calendars for NYSE/Nasdaq, Xetra, London, Euronext, Tokyo and Hong Kong are included; add your own from an .ics file.",
   "features.security.title": "Secure by default",
