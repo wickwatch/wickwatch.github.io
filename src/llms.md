@@ -11,10 +11,12 @@ wickwatch watches and controls bots; it does not trade by itself, contains no st
 - Instances: start, stop, restart; create bots from an uploaded algo with a form built from its parameters; load and download `.cbotset` parameter files; every save is a version that can be restored; parameter templates.
 - Emergency stop per account: stops its bots, cancels its orders, closes its positions (with confirmation, audit-logged). A bot created in wickwatch that could not be stopped is stopped again until it is down, with an alert meanwhile.
 - Prop challenges: profit target, daily loss, max drawdown (static, trailing, trailing on end-of-day balance), minimum trading days and duration; a warning before the firm closes an account that has gone too long without an executed trade; an optional loss guard runs the emergency stop before a limit is used up.
-- Statistics: closed trades of all accounts compared by bot, instance, symbol, account, direction, weekday or time of day, with filters for each and a heatmap of weekday by time of day (trades, win rate, profit factor, R, net result, max. drawdown, winning and losing streaks), with CSV export. Amounts in different currencies are never added up.
+- Statistics: closed trades of all accounts compared by bot, instance, symbol, account, direction, month, tag, weekday or time of day, with filters for each and a heatmap of weekday by time of day (trades, win rate, profit factor, R, net result, max. drawdown, winning and losing streaks), with CSV export. Amounts in different currencies are never added up.
+- Trade journal: a note and tags on every trade, a page with the closed trades of all accounts, and a calendar with the result of each day.
+- Open risk: what the open positions of all accounts lose if every stop loss is hit, per account next to what is left until its loss limits and per market across accounts, with an alert when it is more than that.
 - Schedules: pause bots on weekends, on exchange holidays and around economic news. Holiday calendars for NYSE/Nasdaq, Xetra, London, Euronext, Tokyo and Hong Kong and one for CFDs on gold and US indices are included; own ones can be imported from an .ics file.
 - Notifications to Telegram, Slack, Discord or ntfy; heartbeat to services like Healthchecks.io.
-- REST API with OpenAPI docs and API tokens; a read-only MCP (Model Context Protocol) endpoint for AI assistants.
+- REST API with OpenAPI docs and API tokens; a read-only MCP (Model Context Protocol) endpoint for AI assistants, also with statistics, trades and the open risk.
 - Built-in login with optional two-factor authentication (TOTP), read-only users, credentials encrypted at rest, Docker reached only through a docker-socket-proxy.
 - Dark and light mode, English and German, usable on a phone.
 
