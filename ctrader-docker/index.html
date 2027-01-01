@@ -106,7 +106,7 @@
         <span class="copied" role="status" data-copy-status></span>
       </div>
       <h2>3. Start the bot once by hand</h2>
-      <p>Stop the same bot on your old computer first, otherwise both trade on the account. Replace the cTrader ID, account, symbol and period. The <code>.cbotset</code> line is optional; without it the bot runs with its default values. If <code>metadata</code> showed anything but <code>None</code> for <code>AccessRights</code>, add <code>--full-access</code>.</p>
+      <p>Stop the same bot on your old computer first, otherwise both trade on the account. Replace the cTrader ID, account, symbol and period. The <code>.cbotset</code> line is optional; without it the bot runs with its default values.</p>
       <div class="code">
         <pre><code id="run-once">docker run --rm --name my-bot -v ~/ctrader:/mnt/ctrader:ro \
   ghcr.io/spotware/ctrader-console:5.10.6 \
@@ -118,7 +118,7 @@
         <button class="chip copy" type="button" data-copy="run-once" data-label-done="Copied" aria-label="Copy command" data-tip="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
         <span class="copied" role="status" data-copy-status></span>
       </div>
-      <p>On Linux the CLI first warns that it has no security sandbox and waits five seconds, so run only algos you trust. Then it prints a table with every parameter and where its value came from. Check it before you leave the bot alone. Stop the bot from a second terminal with <code>docker stop my-bot</code>.</p>
+      <p>On Linux the CLI has no security sandbox: a bot can do anything inside its container, so run only algos you trust. The CLI warns about this and waits five seconds; <code>--full-access</code> only skips the warning. Then it prints a table with every parameter and where its value came from. Check it before you leave the bot alone. Stop the bot from a second terminal with <code>docker stop my-bot</code>.</p>
       <h2>4. Keep it running with Compose</h2>
       <p>Save this as <code>~/ctrader/compose.yml</code>, with one service per bot. Use your values from step 3, and delete the <code>.cbotset</code> line if you have no parameter file:</p>
       <div class="code">
