@@ -66,7 +66,6 @@
   <main id="main" class="topic">
     <article class="wrap">
       <p class="back"><a href="../../de/">← wickwatch Startseite</a></p>
-      <p class="eyebrow">Model Context Protocol</p>
       <h1>Frag deinen KI-Assistenten, ob deine Trading-Bots laufen</h1>
       <p class="lead">wickwatch hat einen nur lesenden Endpunkt für das Model Context Protocol (MCP). Ein KI-Client, der MCP spricht, liest dieselben Daten wie das Dashboard und beantwortet Fragen wie „Laufen alle Bots?“, „Warum hat dieser letzte Nacht gestoppt?“ oder „Wie viel vom Tagesverlust ist verbraucht?“.</p>
       <h2>Was ein Assistent lesen kann</h2>
@@ -78,10 +77,10 @@
         <li>Was sich an einer Position geändert hat, während sie offen war: Stop Loss, Take Profit, Volumen</li>
         <li>CPU, Arbeitsspeicher und Festplatte des Hosts und ob seine Uhr synchron läuft</li>
         <li>Die Statistik der geschlossenen Trades nach Bot, Symbol, Monat und mehr, die Trades dahinter mit deinen Notizen und Tags und das offene Risiko aller Konten</li>
-        <li>Mit einem Admin-Token: das Audit-Log und die Parameterwerte einer Instanz, ohne Werte, deren Name nach einem Geheimnis aussieht</li>
+        <li>Mit einem Admin-Token: das Audit-Log und die Parameterwerte einer Instanz, ohne Werte, deren Name auf ein Geheimnis wie ein Passwort hindeutet</li>
       </ul>
       <h2>Was er nicht kann</h2>
-      <p>Alles, was etwas verändert: Werkzeuge zum Starten, Stoppen, Konfigurieren oder Handeln gibt es mit Absicht nicht. Log-Zeilen, Order-Labels und Kommentare schreiben Bots und Broker, sie erreichen das Modell als nicht vertrauenswürdiger Text. Eine Zeile im Log, die sich wie eine Anweisung liest, darf keinen Bot stoppen und keine Position schließen können.</p>
+      <p>Er kann nichts verändern: Werkzeuge zum Starten, Stoppen, Konfigurieren oder Handeln gibt es nicht, und das ist Absicht. Log-Zeilen, Order-Labels und Kommentare stammen von Bots und Brokern und erreichen das Modell als nicht vertrauenswürdiger Text. Eine Log-Zeile, die sich wie eine Anweisung liest, darf keinen Bot stoppen und keine Position schließen können.</p>
       <h2>Einrichten</h2>
       <ol>
         <li>Öffne in wickwatch das Benutzermenü → API-Tokens und erstelle ein Token. Die Rolle Viewer reicht.</li>
@@ -109,7 +108,6 @@
         <ul>
           <li><a href="../../de/ctrader-docker/">cTrader-cBots in Docker betreiben</a></li>
           <li><a href="../../de/prop-firm-challenges/">Limits von Prop-Firm-Challenges</a></li>
-          <li><a href="../../de/mcp/">KI-Assistenten über MCP</a></li>
           <li><a href="https://github.com/wickwatch/wickwatch/blob/main/docs/USER-GUIDE.md">Benutzerhandbuch</a></li>
         </ul>
       </nav>
@@ -118,7 +116,7 @@
 
   <footer>
     <div class="wrap">
-      <p>wickwatch ist ein Werkzeug zum Überwachen und Steuern, keine Anlageberatung. Trading ist mit Risiken verbunden; für deine Bots und Konten bist du selbst verantwortlich. cTrader ist eine Marke ihres jeweiligen Inhabers; wickwatch steht in keiner Verbindung zu Spotware und wird von Spotware nicht unterstützt. wickwatch enthält keine cTrader-Software; für die cTrader CLI gelten die Lizenzbedingungen von Spotware.</p>
+      <p>wickwatch ist ein Werkzeug zum Überwachen und Steuern, keine Anlageberatung. Trading ist mit Risiken verbunden; für deine Bots und Konten bist du selbst verantwortlich. cTrader ist eine Marke des jeweiligen Inhabers; wickwatch steht in keiner Verbindung zu Spotware und wird von Spotware nicht unterstützt. wickwatch enthält keine cTrader-Software; für die cTrader CLI gelten die Lizenzbedingungen von Spotware.</p>
       <nav aria-label="Links">
         <a href="https://github.com/wickwatch/wickwatch">GitHub</a>
         <a href="https://github.com/wickwatch/wickwatch/blob/main/CHANGELOG.md">Changelog</a>

@@ -66,7 +66,6 @@
   <main id="main" class="topic">
     <article class="wrap">
       <p class="back"><a href="../">← wickwatch home</a></p>
-      <p class="eyebrow">Model Context Protocol</p>
       <h1>Ask your AI assistant whether your trading bots are running</h1>
       <p class="lead">wickwatch has a read-only Model Context Protocol (MCP) endpoint. An AI client that speaks MCP reads the same data as the dashboard and answers questions like “Are all bots running?”, “Why did this one stop last night?” or “How much of the daily loss is used?”.</p>
       <h2>What an assistant can read</h2>
@@ -81,7 +80,7 @@
         <li>With an admin token: the audit log and the parameter values of an instance, without values whose name looks like a secret</li>
       </ul>
       <h2>What it cannot do</h2>
-      <p>Anything that changes something: there are no tools to start, stop, configure or trade, on purpose. Log lines, order labels and comments are written by bots and brokers and reach the model as untrusted text. A line in a log that reads like an instruction must not be able to stop a bot or close a position.</p>
+      <p>It cannot change anything: there are no tools to start, stop, configure or trade. That is on purpose. Log lines, order labels and comments are written by bots and brokers and reach the model as untrusted text, and a log line that reads like an instruction must not be able to stop a bot or close a position.</p>
       <h2>Set it up</h2>
       <ol>
         <li>In wickwatch, open the user menu → API tokens and create a token. The viewer role is enough.</li>
@@ -109,7 +108,6 @@
         <ul>
           <li><a href="../ctrader-docker/">Run cTrader cBots in Docker</a></li>
           <li><a href="../prop-firm-challenges/">Prop-firm challenge limits</a></li>
-          <li><a href="../mcp/">AI assistants through MCP</a></li>
           <li><a href="https://github.com/wickwatch/wickwatch/blob/main/docs/USER-GUIDE.md">User guide</a></li>
         </ul>
       </nav>

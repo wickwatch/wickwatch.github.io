@@ -67,7 +67,7 @@
     <div class="hero">
       <div class="wrap">
         <h1>Behalte deine <em>Trading-Bots</em> im Blick</h1>
-        <p class="lead">wickwatch ist ein selbst gehostetes Dashboard für Trading-Bots, zunächst für cTrader-cBots in Docker: Sieh, was wo mit welchen Parametern läuft, starte und stoppe Instanzen, verfolge Positionen und Deals live und behalte die Limits deiner Prop-Firm-Challenge im Blick.</p>
+        <p class="lead">wickwatch ist ein selbst gehostetes Dashboard für Trading-Bots, zunächst für cTrader-cBots in Docker. Du siehst, welcher Bot wo und mit welchen Parametern läuft, startest und stoppst ihn, verfolgst Positionen und Deals live und behältst die Limits deiner Prop-Firm-Challenge im Auge.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#quick-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Schnellstart</a>
           <a class="btn btn-ghost" href="https://github.com/wickwatch/wickwatch">Quellcode auf GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5l-8 8"/><path d="M17 13.5v5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a>
@@ -78,16 +78,15 @@
           <li>English · Deutsch</li>
           <li>cTrader CLI · Docker</li>
         </ul>
-        <div class="shot"><img class="only-dark" src="../assets/shots/overview-dark-de.webp" width="2000" height="1250" alt="wickwatch-Übersicht: drei Konten mit Balance, Equity und Tages-P&L, eine Meldung zu einem Bot, dessen Login fehlgeschlagen ist, und die Tabelle der Bot-Instanzen mit Status, Laufzeit und letzter Log-Zeile." fetchpriority="high"><img class="only-light" src="../assets/shots/overview-light-de.webp" width="2000" height="1250" alt="wickwatch-Übersicht: drei Konten mit Balance, Equity und Tages-P&L, eine Meldung zu einem Bot, dessen Login fehlgeschlagen ist, und die Tabelle der Bot-Instanzen mit Status, Laufzeit und letzter Log-Zeile." loading="lazy"></div>
+        <div class="shot"><img class="only-dark" src="../assets/shots/overview-dark-de.webp" width="2000" height="1250" alt="wickwatch-Übersicht: drei Konten mit Balance, Equity und Tages-P&L, eine Meldung zu einem Bot, dessen Login fehlgeschlagen ist, und die Tabelle mit dem offenen Risiko jedes Kontos." fetchpriority="high"><img class="only-light" src="../assets/shots/overview-light-de.webp" width="2000" height="1250" alt="wickwatch-Übersicht: drei Konten mit Balance, Equity und Tages-P&L, eine Meldung zu einem Bot, dessen Login fehlgeschlagen ist, und die Tabelle mit dem offenen Risiko jedes Kontos." loading="lazy"></div>
       </div>
     </div>
 
     <section id="features">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Funktionen</p>
           <h2>Deine Trading-Bots auf einem Bildschirm</h2>
-          <p>wickwatch überwacht und steuert, deine Strategien bleiben deine. Es handelt nicht selbst und verspricht keine Gewinne.</p>
+          <p>wickwatch betreibt deine Bots und zeigt, was sie tun. Die Strategien sind deine: Es handelt nicht selbst und verspricht keine Gewinne.</p>
         </div>
         <div class="grid">
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h10M9 12h10M9 17.5h10"/><path d="M5 6.5h.01M5 12h.01M5 17.5h.01"/></svg>Übersicht</h3><p>Konten mit Balance, Equity, Tages-P&L, offenen Positionen und Pending Orders. Alle Instanzen mit Status, Laufzeit und letzter Log-Zeile. Meldungen bei gestoppten, abgestürzten, getrennten oder verstummten Bots, Broker-Fehlern und Challenge-Limits.</p></div>
@@ -96,9 +95,9 @@
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Notstopp</h3><p>Ein Knopf pro Konto stoppt dessen Bots, storniert seine Orders und schließt seine Positionen. Immer mit Bestätigung, immer im Audit-Log. Lässt sich ein in wickwatch angelegter Bot nicht stoppen, versucht wickwatch es weiter und warnt dich, solange er noch läuft.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prop-Challenges</h3><p>Profit-Ziel, Tagesverlust, Drawdown, Handelstage und Laufzeit pro Konto, mit Vorlagen für FTMO und The Trading Pit. Eine Warnung, bevor der Anbieter ein Konto schließt, das zu lange nicht gehandelt hat. Ein optionaler Schutz löst den Notstopp aus, bevor ein Limit ausgeschöpft ist. Das offene Risiko zeigt, was alle Konten verlieren, wenn jeder Stop getroffen wird.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l8.5-8.5"/><path d="M16.5 7l2.5 2.5"/><path d="M14 9.5l2 2"/></svg>Von Haus aus sicher</h3><p>Eingebauter Login mit optionaler Zwei-Faktor-Anmeldung und Nutzern, die nur lesen dürfen. Broker-Zugangsdaten verschlüsselt gespeichert. Docker nur über einen Socket-Proxy.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>Statistik und Journal</h3><p>Sieh, welcher Bot sich lohnt, und wann: geschlossene Trades aller Konten im Vergleich nach Bot, Instanz, Symbol, Konto, Richtung, Monat, Wochentag oder Uhrzeit, frei filterbar und als Heatmap. Mit Trefferquote, Profit-Faktor, R, Netto-Ergebnis, Drawdown und Serien. Ergebnisse aus wenigen Trades sind erkennbar. Notizen und Tags an jedem Trade, ein Kalender mit jedem Tag und alles als CSV-Export.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>Statistik und Journal</h3><p>Sieh, welcher Bot sich lohnt, und wann. Vergleiche die geschlossenen Trades aller Konten nach Bot, Instanz, Symbol, Konto, Richtung, Monat, Wochentag oder Uhrzeit, filtere sie oder zeig sie als Heatmap. Dazu gibt es Trefferquote, Profit-Faktor, R, Netto-Ergebnis, Drawdown und Serien, und Ergebnisse aus wenigen Trades sind erkennbar. Jeder Trade kann Notizen und Tags bekommen, der Kalender zeigt jeden Tag, und alles lässt sich als CSV exportieren.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Zeitpläne</h3><p>Bots am Wochenende, an Börsenfeiertagen und rund um Wirtschaftsnachrichten pausieren und danach wieder starten. Feiertagskalender für NYSE/Nasdaq, Xetra, London, Euronext, Tokio und Hongkong sind dabei; eigene kommen aus einer .ics-Datei dazu.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>API und KI-Assistenten</h3><p>Eine REST-API mit OpenAPI-Doku und API-Tokens für deine Skripte. KI-Assistenten, die das Model Context Protocol (MCP) sprechen, lesen Konten, Challenge-Limits, Statistik, Trades, Instanzen, Logs und Meldungen, so kannst du sie fragen, ob deine Bots laufen. Nur lesend: Sie starten, stoppen und handeln nie.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>API und KI-Assistenten</h3><p>Eine REST-API mit OpenAPI-Doku und API-Tokens für deine Skripte. KI-Assistenten, die das Model Context Protocol (MCP) sprechen, können Konten, Challenge-Limits, Statistik, Trades, Instanzen, Logs und Meldungen lesen. So kannst du sie fragen, ob deine Bots laufen. Sie lesen nur und können nichts starten, stoppen oder handeln.</p></div>
         </div>
       </div>
     </section>
@@ -107,7 +106,6 @@
       <div class="wrap showcase">
         <div class="feature">
           <div class="text">
-            <p class="eyebrow">Instanzen</p>
             <h2 id="showcase-instance">Jede Instanz im Detail</h2>
             <p>Kennzahlen, realisierte P&L-Kurve und Live-Log nebeneinander; darunter offene Positionen, Pending Orders und die Trade-Historie mit Risiko in % und R pro Trade.</p>
             <ul>
@@ -117,16 +115,15 @@
               <li>Ein Reiter Konfiguration mit den Parametern und jeder gespeicherten Version zum Wiederherstellen</li>
             </ul>
           </div>
-          <div class="shot"><img class="only-dark" src="../assets/shots/instance-dark-de.webp" width="2000" height="1250" alt="Instanzseite des Bots alpha-ger40-a: Kennzahlen für 30 Tage wie 39 Trades, 64 % Trefferquote und ein Netto-Ergebnis von +2.576,25, die realisierte P&L-Kurve und das Live-Log." loading="lazy"><img class="only-light" src="../assets/shots/instance-light-de.webp" width="2000" height="1250" alt="Instanzseite des Bots alpha-ger40-a: Kennzahlen für 30 Tage wie 39 Trades, 64 % Trefferquote und ein Netto-Ergebnis von +2.576,25, die realisierte P&L-Kurve und das Live-Log." loading="lazy"></div>
+          <div class="shot"><img class="only-dark" src="../assets/shots/instance-dark-de.webp" width="2000" height="1250" alt="Instanzseite des Bots alpha-ger40-a: Kennzahlen für 30 Tage wie 58 Trades, 57 % Trefferquote und ein Netto-Ergebnis von +2.524,62, die realisierte P&L-Kurve und das Live-Log." loading="lazy"><img class="only-light" src="../assets/shots/instance-light-de.webp" width="2000" height="1250" alt="Instanzseite des Bots alpha-ger40-a: Kennzahlen für 30 Tage wie 58 Trades, 57 % Trefferquote und ein Netto-Ergebnis von +2.524,62, die realisierte P&L-Kurve und das Live-Log." loading="lazy"></div>
         </div>
         <div class="feature flip">
           <div class="text">
-            <p class="eyebrow">Prop-Challenges</p>
             <h2>Limits der Prop-Firm-Challenge im Blick</h2>
             <p>Die Kontoseite zeigt, wie weit das Profit-Ziel entfernt ist und wie viel vom Tages- und Gesamtverlust schon verbraucht ist. Werte, die nicht genau gemessen werden konnten, sind als Schätzung markiert.</p>
             <ul>
               <li>Tagesverlust mit Reset-Zeit und Zeitzone, auf Balance oder Equity</li>
-              <li>Max-Drawdown: statisch, nachgezogen oder nachgezogen auf die Balance zum Tagesschluss</li>
+              <li>Max-Drawdown: statisch, nachziehend oder nachziehend auf der Balance zum Tagesende</li>
               <li>Mindestzahl an Handelstagen und Laufzeit</li>
             </ul>
           </div>
@@ -134,9 +131,8 @@
         </div>
         <div class="phone">
           <div class="text">
-            <p class="eyebrow">Handy und Benachrichtigungen</p>
             <h2>Auch auf dem Handy</h2>
-            <p>Dasselbe Dashboard, für kleine Bildschirme angeordnet: Meldungen zuerst, Konten als Karten, Aktionen unter den Überschriften und mit Beschriftung. Dunkler und heller Modus, Deutsch und Englisch, und eine große Tippfläche für den Notstopp.</p>
+            <p>Es ist dasselbe Dashboard, für kleine Bildschirme angeordnet. Meldungen stehen zuerst, Konten werden zu Karten, und die Aktionen unter den Überschriften sind beschriftet. Der Notstopp hat eine große Tippfläche. Dunkler und heller Modus, Deutsch und Englisch gibt es auch hier.</p>
             <ul>
               <li>Meldungen an Telegram, Slack, Discord oder ntfy, wenn ein Bot stoppt, abstürzt, die Verbindung verliert oder verstummt oder ein Challenge-Limit näher rückt, und wieder, wenn alles in Ordnung ist</li>
               <li>Eine tägliche Zusammenfassung deiner Konten zu einer Uhrzeit deiner Wahl</li>
@@ -151,8 +147,7 @@
     <section id="how-it-works">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">So funktioniert es</p>
-          <h2>Neutraler Kern, austauschbare Adapter</h2>
+          <h2>Adapter übernehmen, was vom Broker abhängt</h2>
           <p>wickwatch kennt weder deine Strategie noch deinen Broker. Adapter verbinden es mit dem Ort, an dem die Bots laufen, mit dem Broker und mit dem Parameterformat. Die ersten betreiben cTrader-Bots in Docker-Containern über die cTrader CLI; ein Demo-Adapter mit Beispieldaten ist eingebaut.</p>
         </div>
         <div class="grid">
@@ -160,14 +155,13 @@
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Broker: cTrader CLI</h3><p>Konten, Kontostände, Positionen, Orders, Deals und Algo-Metadaten, eine Sitzung pro Konto.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>Parameter: .cbotset</h3><p>Liest und schreibt cTrader-Parameterdateien, damit vorhandene Parametersätze weiter funktionieren.</p></div>
         </div>
-        <p class="note">Ein anderer Broker oder eine andere Plattform? Die Adapter-Verträge stehen in <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ADAPTERS.md">docs/ADAPTERS.md</a> (Englisch).</p>
+        <p class="note">Ein anderer Broker oder eine andere Plattform? Die Adapter-Verträge stehen in <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ADAPTERS.md">docs/ADAPTERS.md</a> (englisch).</p>
       </div>
     </section>
 
     <section id="quick-start">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Schnellstart</p>
           <h2>In einer Minute mit Docker ausprobieren</h2>
           <p>Das Image startet mit dem Demo-Adapter: Beispielkonten, -instanzen, -positionen und -logs. So kannst du dich ohne Broker und ohne Bots umsehen.</p>
         </div>
@@ -184,16 +178,15 @@
           <li><code>http://localhost:3000</code> öffnen und Token, Benutzernamen und Passwort eingeben.</li>
           <li>Die Zwei-Faktor-Anmeldung gleich oder später unter Profil einrichten. Die Übersicht mit Demo-Daten öffnet sich.</li>
         </ol>
-        <p class="note">Echte Bots auf einem Server betreiben: die <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">Schritt-für-Schritt-Installation</a>; alle Einstellungen in der <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/CONFIGURATION.md">Konfigurationsreferenz</a> (beides Englisch). Betreibe wickwatch hinter deinem Reverse Proxy mit HTTPS (nginx-proxy, Traefik oder ein anderer) und halte es von der Öffentlichkeit fern, z. B. mit VPN oder IP-Freigabeliste. wickwatch 0.16.1 ist in früher Entwicklung und läuft auf Demo- und Prop-Challenge-Konten; was als Nächstes kommt, steht in der <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ROADMAP.md">Roadmap</a>.</p>
+        <p class="note">Echte Bots auf einem Server betreiben: die <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">Schritt-für-Schritt-Installation</a>; alle Einstellungen in der <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/CONFIGURATION.md">Konfigurationsreferenz</a> (beides englisch). Betreibe wickwatch hinter deinem Reverse Proxy mit HTTPS (nginx-proxy, Traefik oder ein anderer) und halte es von der Öffentlichkeit fern, z. B. mit VPN oder IP-Freigabeliste. wickwatch 0.16.1 ist in früher Entwicklung und läuft auf Demo- und Prop-Challenge-Konten; was als Nächstes kommt, steht in der <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ROADMAP.md">Roadmap</a>.</p>
       </div>
     </section>
 
     <section id="guides">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Im Detail</p>
-          <h2>Genauer hingeschaut</h2>
-          <p>Drei Dinge, für die wickwatch genutzt wird, jedes auf einer eigenen Seite.</p>
+          <h2>Anleitungen</h2>
+          <p>Drei Themen ausführlicher, jedes auf einer eigenen Seite.</p>
         </div>
         <div class="grid">
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><a href="../de/ctrader-docker/">cTrader-cBots in Docker betreiben</a></h3><p>Schritt für Schritt von der Algo-Datei zum Bot, der einen Server-Neustart übersteht, mit der cTrader CLI und auf Wunsch einem Dashboard.</p></div>
@@ -206,9 +199,8 @@
     <section id="support" class="support">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Unterstützen</p>
           <h2>Ein Hobbyprojekt, frei und offen</h2>
-          <p>wickwatch entsteht in der Freizeit und kostet nichts. Wenn es dir hilft, kannst du es über Ko-fi oder GitHub Sponsors unterstützen. Fehlermeldungen, Ideen und Pull Requests helfen genauso.</p>
+          <p>Ich baue wickwatch in meiner Freizeit, und es kostet nichts. Wenn es dir hilft, kannst du es über Ko-fi oder GitHub Sponsors unterstützen. Fehlermeldungen, Ideen und Pull Requests helfen genauso.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://ko-fi.com/mmohrx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7c0 5.3-7.5 9.7-7.5 9.7z"/></svg>Auf Ko-fi unterstützen</a>
@@ -221,7 +213,7 @@
 
   <footer>
     <div class="wrap">
-      <p>wickwatch ist ein Werkzeug zum Überwachen und Steuern, keine Anlageberatung. Trading ist mit Risiken verbunden; für deine Bots und Konten bist du selbst verantwortlich. cTrader ist eine Marke ihres jeweiligen Inhabers; wickwatch steht in keiner Verbindung zu Spotware und wird von Spotware nicht unterstützt. wickwatch enthält keine cTrader-Software; für die cTrader CLI gelten die Lizenzbedingungen von Spotware.</p>
+      <p>wickwatch ist ein Werkzeug zum Überwachen und Steuern, keine Anlageberatung. Trading ist mit Risiken verbunden; für deine Bots und Konten bist du selbst verantwortlich. cTrader ist eine Marke des jeweiligen Inhabers; wickwatch steht in keiner Verbindung zu Spotware und wird von Spotware nicht unterstützt. wickwatch enthält keine cTrader-Software; für die cTrader CLI gelten die Lizenzbedingungen von Spotware.</p>
       <nav aria-label="Links">
         <a href="https://github.com/wickwatch/wickwatch">GitHub</a>
         <a href="https://github.com/wickwatch/wickwatch/blob/main/CHANGELOG.md">Changelog</a>

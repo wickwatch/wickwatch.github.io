@@ -66,7 +66,6 @@
   <main id="main" class="topic">
     <article class="wrap">
       <p class="back"><a href="../">← wickwatch home</a></p>
-      <p class="eyebrow">Prop challenges</p>
       <h1>Keep prop-firm challenge limits in view while your bots trade</h1>
       <p class="lead">A challenge ends at the daily loss or the maximum drawdown, whether you were watching or not. wickwatch measures each account against its challenge rules, shows how much of every limit is used, tells you before one is reached, and can stop the account's bots by itself.</p>
       <h2>What a challenge profile holds</h2>
@@ -83,8 +82,8 @@
         <li>The account page shows how far the profit target is and how much of the daily loss, the max drawdown, the trading days and the duration is used.</li>
         <li>Alerts go to Telegram, Slack, Discord or ntfy when a limit gets close, and again when it is fine.</li>
         <li>A risk preview shows a bot's risk per trade in money against the challenge's loss limits.</li>
-        <li>The open risk adds up what the open positions lose if every stop loss is hit, next to what is left until the limits. An alert comes when it is more than that.</li>
-        <li>An alert when an account has gone without a trade for half of the days the firm allows, so it is not closed for inactivity. Only an executed trade counts.</li>
+        <li>The open risk is what the open positions lose if every stop loss is hit, shown next to what is left until the limits. If it is higher, you get an alert.</li>
+        <li>You get an alert when an account has gone without a trade for half of the days the firm allows, in time to keep it from being closed for inactivity. Only an executed trade counts.</li>
         <li>An optional loss guard runs the emergency stop when a limit is nearly used up: the account's bots are stopped, its orders cancelled and its positions closed.</li>
       </ul>
       <div class="shot"><img class="only-dark" src="../assets/shots/account-dark-en.webp" width="2000" height="1250" alt="Account page of a demo prop challenge: balance and equity, the challenge with progress bars for profit target, daily loss, max drawdown, trading days and duration, and the account's instances." loading="lazy"><img class="only-light" src="../assets/shots/account-light-en.webp" width="2000" height="1250" alt="Account page of a demo prop challenge: balance and equity, the challenge with progress bars for profit target, daily loss, max drawdown, trading days and duration, and the account's instances." loading="lazy"></div>
@@ -100,7 +99,6 @@
         <h2>More</h2>
         <ul>
           <li><a href="../ctrader-docker/">Run cTrader cBots in Docker</a></li>
-          <li><a href="../prop-firm-challenges/">Prop-firm challenge limits</a></li>
           <li><a href="../mcp/">AI assistants through MCP</a></li>
           <li><a href="https://github.com/wickwatch/wickwatch/blob/main/docs/USER-GUIDE.md">User guide</a></li>
         </ul>
