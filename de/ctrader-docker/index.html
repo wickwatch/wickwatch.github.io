@@ -5,8 +5,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-K2QklgEadEsgskdjr6VLqis+0z+qmeY6Fbup2U52rQk='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cTrader-cBots in Docker betreiben, mit Dashboard – wickwatch</title>
-  <meta name="description" content="cTrader-Bots (cBots) in Docker-Containern auf einem Linux-Server betreiben und in einem selbst gehosteten Dashboard verwalten: Start, Stopp, Parameter, Logs, Positionen und Notstopp.">
+  <title>cTrader in Docker: cBots mit der cTrader CLI – wickwatch</title>
+  <meta name="description" content="Einen cTrader-cBot in Docker auf einem Linux-Server betreiben, Schritt für Schritt: Passwortdatei, Befehle für docker run und Compose, Neustart und häufige Fehler.">
   <link rel="canonical" href="https://wickwatch.dev/de/ctrader-docker/">
   <link rel="alternate" hreflang="de" href="https://wickwatch.dev/de/ctrader-docker/">
   <link rel="alternate" hreflang="en" href="https://wickwatch.dev/ctrader-docker/">
@@ -18,13 +18,13 @@
   <meta property="og:site_name" content="wickwatch">
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://wickwatch.dev/de/ctrader-docker/">
-  <meta property="og:title" content="cTrader-cBots in Docker betreiben, mit Dashboard – wickwatch">
-  <meta property="og:description" content="cTrader-Bots (cBots) in Docker-Containern auf einem Linux-Server betreiben und in einem selbst gehosteten Dashboard verwalten: Start, Stopp, Parameter, Logs, Positionen und Notstopp.">
+  <meta property="og:title" content="cTrader in Docker: cBots mit der cTrader CLI – wickwatch">
+  <meta property="og:description" content="Einen cTrader-cBot in Docker auf einem Linux-Server betreiben, Schritt für Schritt: Passwortdatei, Befehle für docker run und Compose, Neustart und häufige Fehler.">
   <meta property="og:image" content="https://wickwatch.dev/assets/img/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"cTrader-cBots in Docker betreiben, mit Dashboard","description":"cTrader-Bots (cBots) in Docker-Containern auf einem Linux-Server betreiben und in einem selbst gehosteten Dashboard verwalten: Start, Stopp, Parameter, Logs, Positionen und Notstopp.","url":"https://wickwatch.dev/de/ctrader-docker/","inLanguage":"de","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/projekte/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/de/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"cTrader in Docker: cBots mit der cTrader CLI betreiben","description":"Einen cTrader-cBot in Docker auf einem Linux-Server betreiben, Schritt für Schritt: Passwortdatei, Befehle für docker run und Compose, Neustart und häufige Fehler.","url":"https://wickwatch.dev/de/ctrader-docker/","inLanguage":"de","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/projekte/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/de/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../../assets/img/favicon.ico" sizes="any">
@@ -67,9 +67,109 @@
     <article class="wrap">
       <p class="back"><a href="../../de/">← wickwatch Startseite</a></p>
       <p class="eyebrow">cTrader · Docker</p>
-      <h1>cTrader-cBots in Docker betreiben, mit Dashboard</h1>
-      <p class="lead">Die cTrader CLI führt einen cBot ohne die Desktop-App aus, ein Bot passt damit in einen Container auf einem Linux-Server. wickwatch ergänzt, was die Kommandozeile offen lässt: einen Ort, an dem du jeden Bot mit Konto und Log siehst und ihn startest, stoppst und neu konfigurierst.</p>
-      <h2>Was wickwatch mit deinen Bots macht</h2>
+      <h1>cTrader in Docker: cBots mit der cTrader CLI betreiben</h1>
+      <p class="lead">Die cTrader CLI führt einen cBot ohne die Desktop-App aus, ein Bot passt damit in einen Container auf einem Linux-Server. Diese Anleitung führt von der Algo-Datei bis zum Bot, der nach einem Neustart des Servers wiederkommt. Du brauchst dafür nur Docker und das Image von Spotware; um wickwatch, ein Dashboard für solche Bots, geht es am Ende.</p>
+      <h2>Was du brauchst</h2>
+      <ul>
+        <li>Einen Linux-Server mit Docker und Compose, auf amd64 oder arm64.</li>
+        <li>Deinen kompilierten cBot als <code>.algo</code>-Datei. Ältere cBots baust du vorher in einem aktuellen cTrader neu: Algos für alte .NET-Versionen führt die CLI nicht aus.</li>
+        <li>Eine cTrader ID mit einem Handelskonto. Fang mit einem Demokonto an: Der Bot handelt, sobald er läuft.</li>
+        <li>Das Image <code>ghcr.io/spotware/ctrader-console</code> von Spotware. Lege eine Version fest, statt <code>latest</code> zu verwenden, damit kein Update unbemerkt bei einem laufenden Bot ankommt. Die Befehle hier verwenden 5.10.6.</li>
+      </ul>
+      <h2>1. Die Dateien in einen Ordner legen</h2>
+      <div class="code">
+        <pre><code id="make-folder">mkdir -p ~/ctrader/algos</code></pre>
+        <button class="chip copy" type="button" data-copy="make-folder" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <p>Kopiere den Algo nach <code>~/ctrader/algos/mybot.algo</code>. Hast du eine Parameterdatei aus der Desktop-App, speichere sie als <code>~/ctrader/mybot.cbotset</code>.</p>
+      <p>Das Passwort deiner cTrader ID liest die CLI aus einer Datei. Dieser Bash-Befehl fragt danach, damit es nicht im Verlauf der Shell landet, und schreibt es ohne Zeilenumbruch, lesbar nur für dich:</p>
+      <div class="code">
+        <pre><code id="password-file">(umask 077; read -rsp 'cTrader ID password: ' p; printf '%s' "$p" &gt; ~/ctrader/ctid.pwd)</code></pre>
+        <button class="chip copy" type="button" data-copy="password-file" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <h2>2. Algo und Login prüfen</h2>
+      <p><code>metadata</code> gibt die Parameter des Bots aus und braucht keinen Login. <code>accounts</code> listet die Konten deiner cTrader ID; notiere die Nummer des Kontos, auf dem der Bot handeln soll.</p>
+      <div class="code">
+        <pre><code id="check-algo">docker run --rm -v ~/ctrader:/mnt/ctrader:ro \
+  ghcr.io/spotware/ctrader-console:5.10.6 \
+  metadata /mnt/ctrader/algos/mybot.algo</code></pre>
+        <button class="chip copy" type="button" data-copy="check-algo" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <div class="code">
+        <pre><code id="check-login">docker run --rm -v ~/ctrader:/mnt/ctrader:ro \
+  ghcr.io/spotware/ctrader-console:5.10.6 \
+  accounts --ctid=you@example.com --pwd-file=/mnt/ctrader/ctid.pwd</code></pre>
+        <button class="chip copy" type="button" data-copy="check-login" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <h2>3. Den Bot einmal von Hand starten</h2>
+      <p>Ersetze cTrader ID, Konto, Symbol und Periode. Die Zeile mit <code>.cbotset</code> ist optional; ohne sie läuft der Bot mit seinen Standardwerten.</p>
+      <div class="code">
+        <pre><code id="run-once">docker run --rm --name my-bot -v ~/ctrader:/mnt/ctrader:ro \
+  ghcr.io/spotware/ctrader-console:5.10.6 \
+  run /mnt/ctrader/algos/mybot.algo \
+  /mnt/ctrader/mybot.cbotset \
+  --ctid=you@example.com --pwd-file=/mnt/ctrader/ctid.pwd \
+  --account=1234567 --symbol=EURUSD --period=h1 \
+  --exit-on-stop</code></pre>
+        <button class="chip copy" type="button" data-copy="run-once" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <p>Unter Linux warnt die CLI zuerst, dass es keine Sandbox gibt, und wartet fünf Sekunden. Führe also nur Algos aus, denen du vertraust. Danach gibt sie eine Tabelle mit jedem Parameter und der Herkunft seines Werts aus. Prüfe sie, bevor du den Bot allein lässt. Gestoppt wird er in einem zweiten Terminal mit <code>docker stop my-bot</code>.</p>
+      <h2>4. Dauerhaft betreiben mit Compose</h2>
+      <p>Speichere das als <code>~/ctrader/compose.yml</code>, mit einem Service pro Bot:</p>
+      <div class="code">
+        <pre><code id="compose-file">services:
+  my-bot:
+    image: ghcr.io/spotware/ctrader-console:5.10.6
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - ./:/mnt/ctrader:ro
+    command:
+      - run
+      - /mnt/ctrader/algos/mybot.algo
+      - /mnt/ctrader/mybot.cbotset
+      - --ctid=you@example.com
+      - --pwd-file=/mnt/ctrader/ctid.pwd
+      - --account=1234567
+      - --symbol=EURUSD
+      - --period=h1
+      - --exit-on-stop
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }</code></pre>
+        <button class="chip copy" type="button" data-copy="compose-file" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <p>Starten und das Log verfolgen:</p>
+      <div class="code">
+        <pre><code id="compose-up">cd ~/ctrader &amp;&amp; docker compose up -d &amp;&amp; docker compose logs -f my-bot</code></pre>
+        <button class="chip copy" type="button" data-copy="compose-up" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
+        <span class="copied" role="status" data-copy-status></span>
+      </div>
+      <h2>5. Die Restart-Policy bewusst wählen</h2>
+      <p><code>--exit-on-stop</code> beendet den Container, wenn der cBot stoppt. Ohne die Option läuft der Prozess weiter, und Docker merkt nichts davon. Was danach passiert, hängt von der Policy ab:</p>
+      <ul>
+        <li><strong><code>unless-stopped</code></strong> bringt den Bot nach einem Absturz und nach einem Neustart des Servers zurück. Es startet aber auch einen Bot neu, der sich selbst gestoppt hat, zum Beispiel an seinem Tagesverlust-Limit.</li>
+        <li><strong><code>on-failure</code></strong> lässt einen Bot in Ruhe, der sich selbst gestoppt hat, bringt ihn aber nach einem Neustart des Servers nicht zurück.</li>
+      </ul>
+      <p>Ruft dein Bot <code>Stop()</code> auf, um das Konto zu schützen, nimm <code>on-failure</code> und starte ihn nach einem Neustart des Servers selbst, oder lass den Bot sein Limit bei jedem Start neu prüfen.</p>
+      <h2>Häufige Fehler</h2>
+      <ul>
+        <li><strong><code>Should be specified parameter: --pwd-file</code></strong>, obwohl du die Umgebungsvariable gesetzt hast: Der Name braucht einen Unterstrich, <code>PWD_FILE</code>. Die Hilfe von Spotware zeigt <code>PWD-FILE</code>, das nimmt 5.10.6 nicht an. Außerdem muss bei Variablen <code>--environment-variables</code> hinter dem Image-Namen stehen.</li>
+        <li><strong><code>Password file not found</code></strong>: Gib den Pfad im Container an, <code>/mnt/ctrader/…</code>, nicht den auf dem Server.</li>
+        <li><strong><code>Invalid credentials</code></strong>: Prüfe die cTrader ID und ob die Passwortdatei Leerzeichen oder eine zusätzliche Zeile enthält.</li>
+        <li><strong>Ein Parameter wirkt nicht:</strong> Groß- und Kleinschreibung zählt. Verwende den <code>PropertyName</code>, den <code>metadata</code> ausgibt, nicht die Beschriftung aus der Desktop-App.</li>
+        <li><strong>Auf amd64 läuft es, auf arm64 nicht:</strong> Der Algo enthält vermutlich eine Bibliothek, die es nur für x64 gibt. Betreibe ihn auf einem amd64-Server.</li>
+        <li><strong>Der Container läuft, aber der Bot tut nichts:</strong> Eine Exception in einem Event wie <code>OnBar</code> oder einem Timer beendet den Bot nicht. Im Log steht <code>Crashed in … event</code>, der Container läuft weiter. Ein laufender Container beweist also nicht, dass der Bot arbeitet. Achte auch auf <code>The connection has been lost</code>.</li>
+      </ul>
+      <p>Alle Optionen stehen in <a href="https://github.com/spotware/ctrader-console-docker">Spotwares Beschreibung des Images</a> und in der <a href="https://help.ctrader.com/ctrader-cli/">Hilfe zur cTrader CLI</a> (beides englisch).</p>
+      <h2>Mehr als ein Bot: wickwatch</h2>
+      <p>Bei mehreren Bots und Konten werden Compose-Dateien und <code>docker logs</code> schnell unübersichtlich. wickwatch ist ein kostenloses, selbst gehostetes Dashboard für dasselbe Image:</p>
       <ul>
         <li>Führt jede Instanz als eigenen Container aus, gestartet über die cTrader CLI, und zeigt Status, Laufzeit, Broker-Verbindung und die letzte Log-Zeile.</li>
         <li>Legt einen Bot aus einem hochgeladenen Algo an, mit einem Formular aus dessen Parametern oder aus einer vorhandenen <code>.cbotset</code>-Datei.</li>
@@ -85,13 +185,6 @@
         <li><strong>In wickwatch einrichten:</strong> Algo hochladen und eine Instanz anlegen. wickwatch erstellt, ersetzt und entfernt ihren Container aus der gespeicherten Konfiguration.</li>
         <li><strong>Selbst definieren:</strong> wickwatch zeigt und steuert jeden Container aus deiner eigenen Compose-Datei, der das Label <code>wickwatch.instance</code> trägt. Solche Container ersetzt oder entfernt es nie.</li>
       </ul>
-      <h2>Was du brauchst</h2>
-      <ul>
-        <li>Einen Linux-Server mit Docker und Compose. 2 vCPU und 4 GB RAM reichen für das Dashboard und einige Bots.</li>
-        <li>Das Image der cTrader CLI, das du selbst von Spotware beziehst, und eine cTrader ID mit deinen Konten.</li>
-        <li>Deine kompilierten cBots als Algo-Dateien.</li>
-        <li>Einen Reverse Proxy mit HTTPS vor dem Dashboard und ein VPN oder eine IP-Freigabeliste: wickwatch kann Positionen schließen und sollte nicht öffentlich erreichbar sein.</li>
-      </ul>
       <h2>Erst ausprobieren, ohne Broker</h2>
       <p>Das Image startet mit einem Demo-Adapter: erfundene Konten, Instanzen, Positionen und Logs.</p>
       <div class="code">
@@ -102,7 +195,7 @@
         <button class="chip copy" type="button" data-copy="quick-start-command" data-label-done="Kopiert" aria-label="Befehl kopieren" data-tip="Befehl kopieren"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
         <span class="copied" role="status" data-copy-status></span>
       </div>
-      <p>Für echte Bots folgst du der <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">Installationsanleitung Schritt für Schritt</a> (englisch); die Compose-Dateien für nginx-proxy, Traefik oder einen eigenen Port stehen in den <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/README.md">Deployment-Beispielen</a>. Docker wird nur über einen docker-socket-proxy erreicht, der die wenigen API-Aufrufe erlaubt, die wickwatch braucht.</p>
+      <p>Für echte Bots folgst du der <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">Installationsanleitung Schritt für Schritt</a> (englisch). 2 vCPU und 4 GB RAM reichen für das Dashboard und einige Bots. wickwatch kann Positionen schließen, halte es also von der Öffentlichkeit fern: hinter einem Reverse Proxy mit HTTPS und einem VPN oder einer IP-Freigabeliste.</p>
       <div class="actions">
         <a class="btn btn-primary" href="../../de/#quick-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Schnellstart</a>
         <a class="btn btn-ghost" href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">Installationsanleitung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5l-8 8"/><path d="M17 13.5v5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a>

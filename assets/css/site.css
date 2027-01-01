@@ -168,10 +168,12 @@ footer a:hover { color: var(--ww-text); }
 .legal h1 + p, .legal address { color: var(--ww-text); }
 
 /* Topic pages */
-.topic .wrap { max-width: 860px; padding-top: var(--ww-space-10); padding-bottom: var(--ww-space-12); }
+/* As wide as the other pages; only running text keeps a readable line length. */
+.topic .wrap { padding-top: var(--ww-space-10); padding-bottom: var(--ww-space-12); }
 .topic .back { margin-bottom: var(--ww-space-8); font-size: var(--ww-size-md); }
 .topic h1 { font-size: clamp(var(--ww-size-3xl), 6vw, var(--ww-size-4xl)); letter-spacing: -0.02em; overflow-wrap: break-word; hyphens: auto; }
-.topic .lead { margin-top: var(--ww-space-5); font-size: var(--ww-size-xl); color: var(--ww-text-muted); }
+.topic .lead { margin-top: var(--ww-space-5); font-size: var(--ww-size-xl); color: var(--ww-text-muted); max-width: 80ch; }
+.topic p, .topic .wrap > ul, .topic .wrap > ol { max-width: 80ch; }
 .topic h2 { font-size: var(--ww-size-2xl); margin-top: var(--ww-space-10); }
 .topic p:not(.eyebrow):not(.back):not(.lead), .topic ul, .topic ol { margin-top: var(--ww-space-3); color: var(--ww-text-muted); }
 .topic ul, .topic ol { margin-bottom: 0; padding-left: var(--ww-space-5); }
