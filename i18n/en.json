@@ -84,7 +84,7 @@
   "start.step3": "Set up two-factor authentication now or later under Profile. The overview with demo data opens.",
   "start.note": "To run real bots on a server, follow the <a href=\"{{repo}}/blob/main/deploy/INSTALL.md\">step-by-step install guide</a>; all settings are in the <a href=\"{{repo}}/blob/main/docs/CONFIGURATION.md\">configuration reference</a>. Put wickwatch behind a reverse proxy, a web server in front that handles HTTPS, and keep it out of public reach with a VPN or an IP allowlist. wickwatch {{version}} is in early development and used on demo and prop-challenge accounts. What comes next is in the <a href=\"{{repo}}/blob/main/docs/ROADMAP.md\">roadmap</a>.",
 
-  "support.title": "A hobby project, free and open",
+  "support.title": "Free and open source",
   "support.text": "I build wickwatch in my spare time, and it costs nothing. If it helps you, you can support it on Ko-fi or through GitHub Sponsors. Bug reports, ideas and pull requests help just as much.",
   "support.kofi": "Support on Ko-fi",
   "support.sponsors": "GitHub Sponsors",

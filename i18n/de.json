@@ -84,7 +84,7 @@
   "start.step3": "Die Zwei-Faktor-Anmeldung gleich oder später unter Profil einrichten. Die Übersicht mit Demo-Daten öffnet sich.",
   "start.note": "Für echte Bots auf einem Server folgst du der <a href=\"{{repo}}/blob/main/deploy/INSTALL.md\">Schritt-für-Schritt-Installation</a>; alle Einstellungen stehen in der <a href=\"{{repo}}/blob/main/docs/CONFIGURATION.md\">Konfigurationsreferenz</a> (beides englisch). Betreibe wickwatch hinter einem Reverse Proxy, also einem vorgeschalteten Webserver für HTTPS, und halte es mit VPN oder IP-Freigabeliste von der Öffentlichkeit fern. wickwatch {{version}} ist in früher Entwicklung und läuft auf Demo- und Prop-Challenge-Konten. Was als Nächstes kommt, steht in der <a href=\"{{repo}}/blob/main/docs/ROADMAP.md\">Roadmap</a>.",
 
-  "support.title": "Ein Hobbyprojekt, frei und offen",
+  "support.title": "Kostenlos und Open Source",
   "support.text": "Ich baue wickwatch in meiner Freizeit, und es kostet nichts. Wenn es dir hilft, kannst du es über Ko-fi oder GitHub Sponsors unterstützen. Fehlermeldungen, Ideen und Pull Requests helfen genauso.",
   "support.kofi": "Auf Ko-fi unterstützen",
   "support.sponsors": "GitHub Sponsors",
