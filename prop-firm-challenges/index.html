@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prop-firm challenge limits for trading bots – wickwatch</title>
-  <meta name="description" content="Keep the daily loss, max drawdown and profit target of an FTMO or other prop-firm challenge in view while your bots trade, with alerts and an optional loss guard. Self-hosted, open source.">
+  <meta name="description" content="Keep the daily loss, max drawdown and profit target of a prop-firm challenge such as FTMO in view while your bots trade, with alerts and a loss guard.">
   <link rel="canonical" href="https://wickwatch.dev/prop-firm-challenges/">
   <link rel="alternate" hreflang="en" href="https://wickwatch.dev/prop-firm-challenges/">
   <link rel="alternate" hreflang="de" href="https://wickwatch.dev/de/prop-firm-challenges/">
@@ -19,12 +19,12 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://wickwatch.dev/prop-firm-challenges/">
   <meta property="og:title" content="Prop-firm challenge limits for trading bots – wickwatch">
-  <meta property="og:description" content="Keep the daily loss, max drawdown and profit target of an FTMO or other prop-firm challenge in view while your bots trade, with alerts and an optional loss guard. Self-hosted, open source.">
+  <meta property="og:description" content="Keep the daily loss, max drawdown and profit target of a prop-firm challenge such as FTMO in view while your bots trade, with alerts and a loss guard.">
   <meta property="og:image" content="https://wickwatch.dev/assets/img/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Keep prop-firm challenge limits in view while your bots trade","description":"Keep the daily loss, max drawdown and profit target of an FTMO or other prop-firm challenge in view while your bots trade, with alerts and an optional loss guard. Self-hosted, open source.","url":"https://wickwatch.dev/prop-firm-challenges/","inLanguage":"en","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/en/projects/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Keep prop-firm challenge limits in view while your bots trade","description":"Keep the daily loss, max drawdown and profit target of a prop-firm challenge such as FTMO in view while your bots trade, with alerts and a loss guard.","url":"https://wickwatch.dev/prop-firm-challenges/","inLanguage":"en","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/en/projects/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
@@ -50,7 +50,7 @@
       <nav aria-label="Sections">
         <a href="../#features">Features</a>
         <a href="../#quick-start">Quick start</a>
-        <a href="../#support">Support</a>
+        <a href="../#support">Support the project</a>
         <a href="https://github.com/wickwatch/wickwatch">GitHub</a>
       </nav>
       <div class="tools">
@@ -67,7 +67,7 @@
     <article class="wrap">
       <p class="back"><a href="../">← wickwatch home</a></p>
       <h1>Keep prop-firm challenge limits in view while your bots trade</h1>
-      <p class="lead">A challenge ends at the daily loss or the maximum drawdown, whether you were watching or not. wickwatch measures each account against its challenge rules, shows how much of every limit is used, tells you before one is reached, and can stop the account's bots by itself.</p>
+      <p class="lead">A challenge ends at the daily loss or the maximum drawdown, whether you were watching or not. wickwatch measures each account against its challenge rules, shows how much of every limit is used, alerts you when one gets close, and can stop the account's bots by itself.</p>
       <h2>What a challenge profile holds</h2>
       <ul>
         <li>Profit target</li>
@@ -80,16 +80,16 @@
       <h2>Before a limit is reached</h2>
       <ul>
         <li>The account page shows how far the profit target is and how much of the daily loss, the max drawdown, the trading days and the duration is used.</li>
-        <li>Alerts go to Telegram, Slack, Discord or ntfy when a limit gets close, and again when it is fine.</li>
+        <li>Alerts go to Telegram, Slack, Discord or ntfy (as JSON) when a limit gets close, and again when it is fine.</li>
         <li>A risk preview shows a bot's risk per trade in money against the challenge's loss limits.</li>
-        <li>The open risk is what the open positions lose if every stop loss is hit, shown next to what is left until the limits. If it is higher, you get an alert.</li>
+        <li>The open risk is what the open positions lose if every stop loss is hit, shown next to what is left until the limits. If it is higher, you get an alert. Positions without a stop loss are counted separately and not included.</li>
         <li>You get an alert when an account has gone without a trade for half of the days the firm allows, in time to keep it from being closed for inactivity. Only an executed trade counts.</li>
         <li>An optional loss guard runs the emergency stop when a limit is nearly used up: the account's bots are stopped, its orders cancelled and its positions closed.</li>
       </ul>
       <div class="shot"><img class="only-dark" src="../assets/shots/account-dark-en.webp" width="2000" height="1250" alt="Account page of a demo prop challenge: balance and equity, the challenge with progress bars for profit target, daily loss, max drawdown, trading days and duration, and the account's instances." loading="lazy"><img class="only-light" src="../assets/shots/account-light-en.webp" width="2000" height="1250" alt="Account page of a demo prop challenge: balance and equity, the challenge with progress bars for profit target, daily loss, max drawdown, trading days and duration, and the account's instances." loading="lazy"></div>
       <h2>What to keep in mind</h2>
-      <p>The firm's own figures decide, not wickwatch's. wickwatch reads balance and equity at intervals (every 60 seconds by default), so a fast move can pass a limit between two readings; values it could not measure exactly are marked as estimates. Treat the loss guard as a safety net, not as a guarantee.</p>
-      <p>Prop firms also have rules on automation, devices and IP addresses. They differ between firms and change often: read the <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/PROP-FIRMS.md">notes on prop-firm accounts</a> and your firm's terms before you connect a challenge or funded account.</p>
+      <p>The firm's own figures decide, not wickwatch's. wickwatch reads balance and equity at intervals (every 60 seconds by default), so a fast move can pass a limit between two readings; values it could not measure exactly are marked as estimates. The loss guard acts at most once per trading day, and while all bots of an account are paused, its open positions are not watched. Treat it as a safety net, not as a guarantee.</p>
+      <p>Prop firms also have rules on automation, devices and IP addresses. FTMO, for example, allows bots, third-party software and a VPS (as of October 2026). Such rules differ between firms and change often: read the <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/PROP-FIRMS.md">notes on prop-firm accounts</a> and your firm's terms before you connect a challenge or funded account.</p>
       <div class="actions">
         <a class="btn btn-primary" href="../#quick-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Quick start</a>
         <a class="btn btn-ghost" href="https://github.com/wickwatch/wickwatch/blob/main/docs/PROP-FIRMS.md">Notes on prop firms<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5l-8 8"/><path d="M17 13.5v5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a>

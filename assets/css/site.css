@@ -152,6 +152,9 @@ section + section { border-top: 1px solid var(--ww-border); }
 .steps li + li { margin-top: var(--ww-space-2); }
 .note { margin-top: var(--ww-space-6); color: var(--ww-text-muted); font-size: var(--ww-size-md); }
 
+/* On a phone the copy button gets a row of its own, so it covers no command text. */
+@media (max-width: 719px) { .code:has(.copy) pre { padding-top: calc(var(--ww-touch-target) + var(--ww-space-4)); padding-right: var(--ww-space-5); } }
+
 /* Support */
 .support { text-align: center; }
 .support .head { margin: 0 auto var(--ww-space-6); }

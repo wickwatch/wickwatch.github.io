@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MCP server for trading bots, read-only – wickwatch</title>
-  <meta name="description" content="wickwatch has a read-only MCP endpoint: AI assistants such as Claude read your accounts, bot instances, logs, alerts and challenge limits. They cannot start, stop or trade.">
+  <meta name="description" content="AI assistants such as Claude can read your accounts, bots, logs, alerts and challenge limits through wickwatch. They cannot start, stop or trade.">
   <link rel="canonical" href="https://wickwatch.dev/mcp/">
   <link rel="alternate" hreflang="en" href="https://wickwatch.dev/mcp/">
   <link rel="alternate" hreflang="de" href="https://wickwatch.dev/de/mcp/">
@@ -19,12 +19,12 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://wickwatch.dev/mcp/">
   <meta property="og:title" content="MCP server for trading bots, read-only – wickwatch">
-  <meta property="og:description" content="wickwatch has a read-only MCP endpoint: AI assistants such as Claude read your accounts, bot instances, logs, alerts and challenge limits. They cannot start, stop or trade.">
+  <meta property="og:description" content="AI assistants such as Claude can read your accounts, bots, logs, alerts and challenge limits through wickwatch. They cannot start, stop or trade.">
   <meta property="og:image" content="https://wickwatch.dev/assets/img/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Ask your AI assistant whether your trading bots are running","description":"wickwatch has a read-only MCP endpoint: AI assistants such as Claude read your accounts, bot instances, logs, alerts and challenge limits. They cannot start, stop or trade.","url":"https://wickwatch.dev/mcp/","inLanguage":"en","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/en/projects/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Ask your AI assistant whether your trading bots are running","description":"AI assistants such as Claude can read your accounts, bots, logs, alerts and challenge limits through wickwatch. They cannot start, stop or trade.","url":"https://wickwatch.dev/mcp/","inLanguage":"en","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/en/projects/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
@@ -50,7 +50,7 @@
       <nav aria-label="Sections">
         <a href="../#features">Features</a>
         <a href="../#quick-start">Quick start</a>
-        <a href="../#support">Support</a>
+        <a href="../#support">Support the project</a>
         <a href="https://github.com/wickwatch/wickwatch">GitHub</a>
       </nav>
       <div class="tools">
@@ -77,13 +77,13 @@
         <li>What changed on a position while it was open: stop loss, take profit, volume</li>
         <li>CPU, memory and disk of the host, and whether its clock is in sync</li>
         <li>Statistics of the closed trades by bot, symbol, month and more, the trades behind them with your notes and tags, and the open risk of all accounts</li>
-        <li>With an admin token: the audit log and the parameter values of an instance, without values whose name looks like a secret</li>
+        <li>With an admin token: the audit log and the parameter values of an instance, without text values whose name looks like a secret</li>
       </ul>
       <h2>What it cannot do</h2>
       <p>It cannot change anything: there are no tools to start, stop, configure or trade. That is on purpose. Log lines, order labels and comments are written by bots and brokers and reach the model as untrusted text, and a log line that reads like an instruction must not be able to stop a bot or close a position.</p>
       <h2>Set it up</h2>
       <ol>
-        <li>In wickwatch, open the user menu → API tokens and create a token. The viewer role is enough.</li>
+        <li>In wickwatch, open the user menu → API tokens as an admin and create a token. The viewer role is enough.</li>
         <li>Add the address shown on that page to your client, with the header <code>Authorization: Bearer &lt;token&gt;</code>.</li>
       </ol>
       <p>With Claude Code, for example:</p>
@@ -91,13 +91,14 @@
         <pre><code>claude mcp add --transport http wickwatch https://wickwatch.example.com/mcp \
   --header "Authorization: Bearer ww_…"</code></pre>
       </div>
-      <p>Clients configured with JSON take the same address and header. The example, all tools with their arguments and troubleshooting are in <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/MCP.md">docs/MCP.md</a>.</p>
+      <p>Clients configured with JSON take the same address and header. The <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/MCP.md">MCP documentation</a> has the example, all tools with their arguments and troubleshooting.</p>
       <h2>Security</h2>
       <ul>
         <li>The endpoint takes an API token only, never the session cookie of the web app.</li>
         <li>A request acts with at most the token's role; deleting the token cuts the client off at once.</li>
         <li>Tokens are stored only as a hash, shown once, and can expire.</li>
         <li><code>MCP=off</code> switches the endpoint off.</li>
+        <li>What an assistant reads goes to its provider, including your notes and tags on trades. Do not note anything there the provider must not see.</li>
       </ul>
       <div class="actions">
         <a class="btn btn-primary" href="../#quick-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Quick start</a>
