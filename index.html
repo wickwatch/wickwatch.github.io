@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>wickwatch – self-hosted dashboard for cTrader trading bots</title>
-  <meta name="description" content="Monitor and control your cTrader bots (cBots) in Docker: instances, positions, deals and prop-firm challenge limits in one self-hosted dashboard. Open source under AGPL-3.0.">
+  <meta name="description" content="Monitor and control cTrader bots (cBots) in Docker: positions, deals and prop-firm challenge limits in one self-hosted dashboard. Open source.">
   <link rel="canonical" href="https://wickwatch.dev/">
   <link rel="alternate" hreflang="en" href="https://wickwatch.dev/">
   <link rel="alternate" hreflang="de" href="https://wickwatch.dev/de/">
@@ -19,12 +19,12 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://wickwatch.dev/">
   <meta property="og:title" content="wickwatch – self-hosted dashboard for cTrader trading bots">
-  <meta property="og:description" content="Monitor and control your cTrader bots (cBots) in Docker: instances, positions, deals and prop-firm challenge limits in one self-hosted dashboard. Open source under AGPL-3.0.">
+  <meta property="og:description" content="Monitor and control cTrader bots (cBots) in Docker: positions, deals and prop-firm challenge limits in one self-hosted dashboard. Open source.">
   <meta property="og:image" content="https://wickwatch.dev/assets/img/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"wickwatch","description":"Monitor and control your cTrader bots (cBots) in Docker: instances, positions, deals and prop-firm challenge limits in one self-hosted dashboard. Open source under AGPL-3.0.","url":"https://wickwatch.dev/","image":"https://wickwatch.dev/assets/img/social-preview.png","screenshot":"https://wickwatch.dev/assets/shots/overview-dark-en.webp","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker","softwareVersion":"0.16.1","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"inLanguage":["en","de"],"codeRepository":"https://github.com/wickwatch/wickwatch","downloadUrl":"https://github.com/wickwatch/wickwatch/releases/tag/v0.16.1","releaseNotes":"https://github.com/wickwatch/wickwatch/blob/main/CHANGELOG.md","softwareHelp":"https://github.com/wickwatch/wickwatch/blob/main/docs/USER-GUIDE.md","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/en/projects/wickwatch/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"wickwatch","description":"Monitor and control cTrader bots (cBots) in Docker: positions, deals and prop-firm challenge limits in one self-hosted dashboard. Open source.","url":"https://wickwatch.dev/","image":"https://wickwatch.dev/assets/img/social-preview.png","screenshot":"https://wickwatch.dev/assets/shots/overview-dark-en.webp","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker","softwareVersion":"0.16.1","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"inLanguage":["en","de"],"codeRepository":"https://github.com/wickwatch/wickwatch","downloadUrl":"https://github.com/wickwatch/wickwatch/releases/tag/v0.16.1","releaseNotes":"https://github.com/wickwatch/wickwatch/blob/main/CHANGELOG.md","softwareHelp":"https://github.com/wickwatch/wickwatch/blob/main/docs/USER-GUIDE.md","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/en/projects/wickwatch/"}}</script>
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
@@ -50,7 +50,7 @@
       <nav aria-label="Sections">
         <a href="./#features">Features</a>
         <a href="./#quick-start">Quick start</a>
-        <a href="./#support">Support</a>
+        <a href="./#support">Support the project</a>
         <a href="https://github.com/wickwatch/wickwatch">GitHub</a>
       </nav>
       <div class="tools">
@@ -67,38 +67,37 @@
     <div class="hero">
       <div class="wrap">
         <h1>Keep watch over your <em>trading bots</em></h1>
-        <p class="lead">wickwatch is a self-hosted dashboard for trading bots, starting with cTrader cBots in Docker: see what runs where and with which parameters, start and stop instances, follow positions and deals live, and keep prop-firm challenge limits in view.</p>
+        <p class="lead">wickwatch is a self-hosted dashboard for trading bots, starting with cTrader cBots in Docker. See which bot runs where and with which parameters, start and stop it, follow its positions and deals live, and keep an eye on your prop-firm challenge limits.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#quick-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Quick start</a>
           <a class="btn btn-ghost" href="https://github.com/wickwatch/wickwatch">Source on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5l-8 8"/><path d="M17 13.5v5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a>
         </div>
         <ul class="tags" aria-label="At a glance">
           <li>self-hosted</li>
-          <li>open source · AGPL-3.0</li>
-          <li>English · Deutsch</li>
+          <li>free · open source (AGPL-3.0)</li>
+          <li>early development</li>
           <li>cTrader CLI · Docker</li>
         </ul>
-        <div class="shot"><img class="only-dark" src="./assets/shots/overview-dark-en.webp" width="2000" height="1250" alt="wickwatch overview: three accounts with balance, equity and today's P&L, an alert for a bot that failed to log in, and the table of bot instances with status, uptime and last log line." fetchpriority="high"><img class="only-light" src="./assets/shots/overview-light-en.webp" width="2000" height="1250" alt="wickwatch overview: three accounts with balance, equity and today's P&L, an alert for a bot that failed to log in, and the table of bot instances with status, uptime and last log line." loading="lazy"></div>
+        <div class="shot"><img class="only-dark" src="./assets/shots/overview-dark-en.webp" width="2000" height="1250" alt="wickwatch overview: three accounts with balance, equity and today's P&L, an alert for a bot that failed to log in, and the table with the open risk per account." fetchpriority="high"><img class="only-light" src="./assets/shots/overview-light-en.webp" width="2000" height="1250" alt="wickwatch overview: three accounts with balance, equity and today's P&L, an alert for a bot that failed to log in, and the table with the open risk per account." loading="lazy"></div>
       </div>
     </div>
 
     <section id="features">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Features</p>
           <h2>Your trading bots on one screen</h2>
-          <p>wickwatch watches and controls; your strategies stay your own. It does not trade by itself, and it makes no promises about profits.</p>
+          <p>wickwatch runs your bots and shows what they do. The strategies are yours: it does not trade by itself and promises no profits.</p>
         </div>
         <div class="grid">
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h10M9 12h10M9 17.5h10"/><path d="M5 6.5h.01M5 12h.01M5 17.5h.01"/></svg>Overview</h3><p>Accounts with balance, equity, today's P&L, open positions and pending orders. All instances with status, uptime and their last log line. Alerts for bots that stopped, crashed, lost their connection or went silent, for broker errors and challenge limits.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5h10M9 12h10M9 17.5h10"/><path d="M5 6.5h.01M5 12h.01M5 17.5h.01"/></svg>Overview</h3><p>Accounts with balance, equity, today's P&L, open positions and pending orders. All instances (a bot with its account and parameters) with status, uptime and their last log line. Alerts for bots that stopped, crashed, lost their connection or went silent, for broker errors and challenge limits.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Instances</h3><p>Start, stop, restart. Create bots from an uploaded algo with a form built from its parameters; load or download parameter files. Every save is a version you can restore, and parameter templates switch any instance of the algo to a saved set.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l4.5 4.5L5 16"/><path d="M12 17h7"/></svg>Live log</h3><p>Follow each bot's log live, search it in a larger view, and download the last 24 hours, 7 days or everything as a text file.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Emergency stop</h3><p>One button per account stops its bots, cancels its orders and closes its positions. Always with confirmation, always in the audit log. If a bot created in wickwatch cannot be stopped, wickwatch keeps trying and alerts you while it still runs.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>Emergency stop</h3><p>One button per account stops its bots, cancels its orders and closes its positions. The button asks for confirmation, and every emergency stop is in the audit log. If a bot created in wickwatch cannot be stopped, wickwatch keeps trying and alerts you while it still runs.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Prop challenges</h3><p>Profit target, daily loss, drawdown, trading days and duration per account, with templates for FTMO and The Trading Pit. A warning before the firm closes an account that has not traded for too long. An optional loss guard runs the emergency stop before a limit is used up. The open risk shows what all accounts lose if every stop is hit.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l8.5-8.5"/><path d="M16.5 7l2.5 2.5"/><path d="M14 9.5l2 2"/></svg>Secure by default</h3><p>Built-in login with optional two-factor authentication and read-only users. Broker credentials encrypted at rest. Docker only through a socket proxy.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>Statistics and journal</h3><p>See which bot pays off, and when: closed trades of all accounts compared by bot, instance, symbol, account, direction, month, weekday or time of day, with filters for each and a heatmap. With win rate, profit factor, R, net result, drawdown and streaks. Results from few trades are easy to spot. Add a note and tags to any trade, see each day in the calendar, and export everything as CSV.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="M11 12.5l8.5-8.5"/><path d="M16.5 7l2.5 2.5"/><path d="M14 9.5l2 2"/></svg>Secure by default</h3><p>Built-in login with optional two-factor authentication and read-only users. Your broker login stays encrypted on your server. Docker is reached through a socket proxy that lets through only the calls wickwatch needs.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6"/></svg>Statistics and journal</h3><p>See which bot pays off, and when. Compare the closed trades of all accounts by bot, instance, symbol, account, direction, month, weekday or time of day, filter them, or view them as a heatmap. You get win rate, profit factor, R, net result, drawdown and streaks, and results from only a few trades are marked. Add a note and tags to any trade, see each day in the calendar, and export everything as CSV.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Schedules</h3><p>Pause bots on weekends, on exchange holidays and around economic news, and start them again afterwards. Holiday calendars for NYSE/Nasdaq, Xetra, London, Euronext, Tokyo and Hong Kong are included; add your own from an .ics file.</p></div>
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>API and AI assistants</h3><p>A REST API with OpenAPI docs and API tokens for your scripts. AI assistants that speak the Model Context Protocol (MCP) read accounts, challenge limits, statistics, trades, instances, logs and alerts, so you can ask them whether your bots are running. Read-only: they never start, stop or trade.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>API and AI assistants</h3><p>A REST API with OpenAPI docs and API tokens for your scripts. AI assistants that speak the Model Context Protocol (MCP) can read accounts, challenge limits, statistics, trades, instances, logs and alerts, so you can ask them whether your bots are running. They can only read, never start, stop or trade.</p></div>
         </div>
       </div>
     </section>
@@ -107,7 +106,6 @@
       <div class="wrap showcase">
         <div class="feature">
           <div class="text">
-            <p class="eyebrow">Instances</p>
             <h2 id="showcase-instance">Every instance in detail</h2>
             <p>Key figures, the realised P&L curve and the live log side by side; below them open positions, pending orders and the trade history with risk in % and R per trade.</p>
             <ul>
@@ -117,13 +115,12 @@
               <li>A configuration tab with the parameters and every saved version, ready to restore</li>
             </ul>
           </div>
-          <div class="shot"><img class="only-dark" src="./assets/shots/instance-dark-en.webp" width="2000" height="1250" alt="Instance page of the bot alpha-ger40-a: key figures for 30 days such as 39 trades, 64 % win rate and a net result of +2,576.25, the realised P&L curve and the live log." loading="lazy"><img class="only-light" src="./assets/shots/instance-light-en.webp" width="2000" height="1250" alt="Instance page of the bot alpha-ger40-a: key figures for 30 days such as 39 trades, 64 % win rate and a net result of +2,576.25, the realised P&L curve and the live log." loading="lazy"></div>
+          <div class="shot"><img class="only-dark" src="./assets/shots/instance-dark-en.webp" width="2000" height="1250" alt="Instance page of the bot alpha-ger40-a: key figures for 30 days such as 58 trades, 57% win rate and a net result of +2,524.62, the realised P&L curve and the live log." loading="lazy"><img class="only-light" src="./assets/shots/instance-light-en.webp" width="2000" height="1250" alt="Instance page of the bot alpha-ger40-a: key figures for 30 days such as 58 trades, 57% win rate and a net result of +2,524.62, the realised P&L curve and the live log." loading="lazy"></div>
         </div>
         <div class="feature flip">
           <div class="text">
-            <p class="eyebrow">Prop challenges</p>
             <h2>Prop-firm challenge limits in view</h2>
-            <p>The account page shows how far the profit target is and how much of the daily and total loss is used. Values that could not be measured exactly are marked as estimates.</p>
+            <p>The account page shows how far the profit target is and how much of the daily loss and the max drawdown is used. Values that could not be measured exactly are marked as estimates.</p>
             <ul>
               <li>Daily loss with reset time and time zone, on balance or equity</li>
               <li>Max drawdown: static, trailing, or trailing on the end-of-day balance</li>
@@ -134,11 +131,10 @@
         </div>
         <div class="phone">
           <div class="text">
-            <p class="eyebrow">Phone and notifications</p>
             <h2>On your phone too</h2>
-            <p>The same dashboard, laid out for a small screen: alerts first, accounts as cards, actions below the headings with their labels. Dark and light mode, English and German, and a large touch target for the emergency stop.</p>
+            <p>It is the same dashboard, laid out for a small screen. Alerts come first, accounts become cards, and the actions below the headings show their labels. The emergency stop has a large touch target. Dark and light mode, English and German work here too.</p>
             <ul>
-              <li>Alerts to Telegram, Slack, Discord or ntfy when a bot stops, crashes, loses its connection or goes silent, or a challenge limit gets close, and again when it is fine</li>
+              <li>Alerts to Telegram, Slack, Discord or ntfy (as JSON) when a bot stops, crashes, loses its connection or goes silent, or a challenge limit gets close, and again when it is fine</li>
               <li>A daily summary of your accounts at a time you choose</li>
               <li>A heartbeat to a service like Healthchecks.io, which tells you when wickwatch itself is gone</li>
             </ul>
@@ -151,8 +147,7 @@
     <section id="how-it-works">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">How it works</p>
-          <h2>Neutral core, pluggable adapters</h2>
+          <h2>Adapters do the broker-specific part</h2>
           <p>wickwatch knows neither your strategy nor your broker. Adapters connect it to where the bots run, to the broker and to the parameter format. The first ones run cTrader bots in Docker containers through the cTrader CLI; a demo adapter with fake data is built in.</p>
         </div>
         <div class="grid">
@@ -160,43 +155,40 @@
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Broker: cTrader CLI</h3><p>Accounts, balances, positions, orders, deals and algo metadata, one session per account.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>Parameters: .cbotset</h3><p>Reads and writes cTrader parameter files, so existing parameter sets keep working.</p></div>
         </div>
-        <p class="note">Another broker or platform? The adapter contracts are described in <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ADAPTERS.md">docs/ADAPTERS.md</a>.</p>
+        <p class="note">Another broker or platform? The <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ADAPTERS.md">adapter documentation</a> describes how to connect it.</p>
       </div>
     </section>
 
     <section id="quick-start">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Quick start</p>
           <h2>Try it with Docker in a minute</h2>
           <p>The image starts with the demo adapter: fake accounts, instances, positions and logs, so you can look around without a broker or bots.</p>
         </div>
         <div class="code">
-          <pre><code id="quick-start-command">docker run --rm -p 3000:3000 \
+          <pre><code id="quick-start-command">docker run --rm -p 127.0.0.1:3000:3000 \
   -e MASTER_KEY="$(openssl rand -base64 32)" \
-  -v wickwatch-data:/app/data \
   ghcr.io/wickwatch/wickwatch:0.16.1</code></pre>
           <button class="chip copy" type="button" data-copy="quick-start-command" data-label-done="Copied" aria-label="Copy command" data-tip="Copy command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg></button>
           <span class="copied" role="status" data-copy-status></span>
         </div>
         <ol class="steps">
           <li>Copy the setup token from the log line <code>No admin yet. Open /setup and enter the setup token: …</code></li>
-          <li>Open <code>http://localhost:3000</code>, enter the token, a user name and a password.</li>
+          <li>Open <code>http://localhost:3000</code>, enter the token, a user name and a password. If the container runs on a server, first run <code>ssh -L 3000:localhost:3000 user@server</code> on your own computer.</li>
           <li>Set up two-factor authentication now or later under Profile. The overview with demo data opens.</li>
         </ol>
-        <p class="note">Running real bots on a server: the <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">step-by-step install guide</a>; all settings in the <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/CONFIGURATION.md">configuration reference</a>. Put wickwatch behind your reverse proxy with HTTPS (nginx-proxy, Traefik or any other) and keep it out of public reach, e.g. with a VPN or an IP allowlist. wickwatch 0.16.1 is in early development and used on demo and prop-challenge accounts; what comes next is in the <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ROADMAP.md">roadmap</a>.</p>
+        <p class="note">To run real bots on a server, follow the <a href="https://github.com/wickwatch/wickwatch/blob/main/deploy/INSTALL.md">step-by-step install guide</a>; all settings are in the <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/CONFIGURATION.md">configuration reference</a>. Put wickwatch behind a reverse proxy, a web server in front that handles HTTPS, and keep it out of public reach with a VPN or an IP allowlist. wickwatch 0.16.1 is in early development and used on demo and prop-challenge accounts. What comes next is in the <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/ROADMAP.md">roadmap</a>.</p>
       </div>
     </section>
 
     <section id="guides">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Guides</p>
-          <h2>A closer look</h2>
-          <p>Three things wickwatch is used for, each on its own page.</p>
+          <h2>Guides</h2>
+          <p>Three topics in more detail, each on its own page.</p>
         </div>
         <div class="grid">
-          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><a href="./ctrader-docker/">Run cTrader cBots in Docker</a></h3><p>Every bot in its own container on a Linux server, set up, started and stopped from the dashboard.</p></div>
+          <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><a href="./ctrader-docker/">Run cTrader cBots in Docker</a></h3><p>Step by step from the algo file to a bot that survives a reboot, with the cTrader CLI and, if you like, a dashboard.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="./prop-firm-challenges/">Prop-firm challenge limits</a></h3><p>Daily loss, max drawdown and profit target of an FTMO or other challenge, with alerts and a loss guard.</p></div>
           <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7l4.5 4.5L5 16"/><path d="M12 17h7"/></svg><a href="./mcp/">AI assistants through MCP</a></h3><p>A read-only MCP endpoint, so an assistant can tell you whether your bots are running.</p></div>
         </div>
@@ -206,9 +198,8 @@
     <section id="support" class="support">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">Support</p>
           <h2>A hobby project, free and open</h2>
-          <p>wickwatch is built in spare time and costs nothing. If it helps you, you can support it on Ko-fi or through GitHub Sponsors. Bug reports, ideas and pull requests help just as much.</p>
+          <p>I build wickwatch in my spare time, and it costs nothing. If it helps you, you can support it on Ko-fi or through GitHub Sponsors. Bug reports, ideas and pull requests help just as much.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://ko-fi.com/mmohrx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7c0 5.3-7.5 9.7-7.5 9.7z"/></svg>Support on Ko-fi</a>

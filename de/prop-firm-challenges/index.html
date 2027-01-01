@@ -6,7 +6,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Limits von Prop-Firm-Challenges für Trading-Bots – wickwatch</title>
-  <meta name="description" content="Tagesverlust, maximalen Drawdown und Profit-Ziel einer Challenge bei FTMO oder einer anderen Prop-Firm im Blick behalten, während deine Bots handeln, mit Meldungen und optionalem Verlustschutz. Selbst gehostet, Open Source.">
+  <meta name="description" content="Tagesverlust, Drawdown und Profit-Ziel deiner Prop-Firm-Challenge (z. B. FTMO) im Blick, während deine Bots handeln. Mit Meldungen und Verlustschutz.">
   <link rel="canonical" href="https://wickwatch.dev/de/prop-firm-challenges/">
   <link rel="alternate" hreflang="de" href="https://wickwatch.dev/de/prop-firm-challenges/">
   <link rel="alternate" hreflang="en" href="https://wickwatch.dev/prop-firm-challenges/">
@@ -19,12 +19,12 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:url" content="https://wickwatch.dev/de/prop-firm-challenges/">
   <meta property="og:title" content="Limits von Prop-Firm-Challenges für Trading-Bots – wickwatch">
-  <meta property="og:description" content="Tagesverlust, maximalen Drawdown und Profit-Ziel einer Challenge bei FTMO oder einer anderen Prop-Firm im Blick behalten, während deine Bots handeln, mit Meldungen und optionalem Verlustschutz. Selbst gehostet, Open Source.">
+  <meta property="og:description" content="Tagesverlust, Drawdown und Profit-Ziel deiner Prop-Firm-Challenge (z. B. FTMO) im Blick, während deine Bots handeln. Mit Meldungen und Verlustschutz.">
   <meta property="og:image" content="https://wickwatch.dev/assets/img/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Die Limits deiner Prop-Firm-Challenge im Blick, während deine Bots handeln","description":"Tagesverlust, maximalen Drawdown und Profit-Ziel einer Challenge bei FTMO oder einer anderen Prop-Firm im Blick behalten, während deine Bots handeln, mit Meldungen und optionalem Verlustschutz. Selbst gehostet, Open Source.","url":"https://wickwatch.dev/de/prop-firm-challenges/","inLanguage":"de","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/projekte/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/de/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Die Limits deiner Prop-Firm-Challenge im Blick, während deine Bots handeln","description":"Tagesverlust, Drawdown und Profit-Ziel deiner Prop-Firm-Challenge (z. B. FTMO) im Blick, während deine Bots handeln. Mit Meldungen und Verlustschutz.","url":"https://wickwatch.dev/de/prop-firm-challenges/","inLanguage":"de","image":"https://wickwatch.dev/assets/img/social-preview.png","author":{"@type":"Person","name":"Martin Mohr","url":"https://mohrwurm.de/projekte/wickwatch/"},"about":{"@type":"SoftwareApplication","name":"wickwatch","url":"https://wickwatch.dev/de/","applicationCategory":"FinanceApplication","operatingSystem":"Linux, Docker"}}</script>
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="../../assets/img/favicon.ico" sizes="any">
@@ -66,9 +66,8 @@
   <main id="main" class="topic">
     <article class="wrap">
       <p class="back"><a href="../../de/">← wickwatch Startseite</a></p>
-      <p class="eyebrow">Prop-Challenges</p>
       <h1>Die Limits deiner Prop-Firm-Challenge im Blick, während deine Bots handeln</h1>
-      <p class="lead">Eine Challenge endet am Tagesverlust oder am maximalen Drawdown, ob du gerade hinsiehst oder nicht. wickwatch misst jedes Konto an den Regeln seiner Challenge, zeigt, wie viel von jedem Limit verbraucht ist, meldet sich, bevor eines erreicht ist, und kann die Bots des Kontos selbst stoppen.</p>
+      <p class="lead">Eine Challenge endet am Tagesverlust oder am maximalen Drawdown, ob du gerade hinsiehst oder nicht. wickwatch misst jedes Konto an den Regeln seiner Challenge, zeigt, wie viel von jedem Limit verbraucht ist, meldet sich, wenn eines näher rückt, und kann die Bots des Kontos selbst stoppen.</p>
       <h2>Was ein Challenge-Profil enthält</h2>
       <ul>
         <li>Profit-Ziel</li>
@@ -81,16 +80,16 @@
       <h2>Bevor ein Limit erreicht ist</h2>
       <ul>
         <li>Die Kontoseite zeigt, wie weit das Profit-Ziel entfernt ist und wie viel von Tagesverlust, maximalem Drawdown, Handelstagen und Laufzeit verbraucht ist.</li>
-        <li>Meldungen gehen an Telegram, Slack, Discord oder ntfy, wenn ein Limit näher rückt, und wieder, wenn alles in Ordnung ist.</li>
-        <li>Eine Risikovorschau zeigt das Risiko pro Trade eines Bots in Geld, gemessen an den Verlustlimits der Challenge.</li>
-        <li>Das offene Risiko addiert, was die offenen Positionen verlieren, wenn jeder Stop Loss getroffen wird, neben dem, was bis zu den Limits übrig ist. Ist es mehr, kommt eine Meldung.</li>
-        <li>Eine Meldung, wenn ein Konto die Hälfte der erlaubten Tage ohne Trade ist, damit es nicht wegen Inaktivität geschlossen wird. Es zählt nur ein ausgeführter Trade.</li>
+        <li>Meldungen gehen an Telegram, Slack, Discord oder ntfy (als JSON), wenn ein Limit näher rückt, und wieder, wenn alles in Ordnung ist.</li>
+        <li>Eine Risikovorschau zeigt das Risiko pro Trade eines Bots als Geldbetrag, gemessen an den Verlustlimits der Challenge.</li>
+        <li>Das offene Risiko ist der Verlust, wenn bei allen offenen Positionen der Stop Loss getroffen wird. Es steht neben dem, was bis zu den Limits übrig ist. Ist es höher, bekommst du eine Meldung. Positionen ohne Stop Loss werden extra gezählt und sind nicht enthalten.</li>
+        <li>Du bekommst eine Meldung, wenn ein Konto die Hälfte der erlaubten Tage ohne Trade ist, rechtzeitig, bevor es wegen Inaktivität geschlossen wird. Es zählt nur ein ausgeführter Trade.</li>
         <li>Ein optionaler Verlustschutz löst den Notstopp aus, wenn ein Limit fast ausgeschöpft ist: Die Bots des Kontos werden gestoppt, seine Orders storniert und seine Positionen geschlossen.</li>
       </ul>
       <div class="shot"><img class="only-dark" src="../../assets/shots/account-dark-de.webp" width="2000" height="1250" alt="Kontoseite einer Demo-Prop-Challenge: Balance und Equity, die Challenge mit Fortschrittsbalken für Profit-Ziel, Tagesverlust, Max-Drawdown, Handelstage und Laufzeit sowie die Instanzen des Kontos." loading="lazy"><img class="only-light" src="../../assets/shots/account-light-de.webp" width="2000" height="1250" alt="Kontoseite einer Demo-Prop-Challenge: Balance und Equity, die Challenge mit Fortschrittsbalken für Profit-Ziel, Tagesverlust, Max-Drawdown, Handelstage und Laufzeit sowie die Instanzen des Kontos." loading="lazy"></div>
       <h2>Was du beachten solltest</h2>
-      <p>Es zählen die Zahlen der Firma, nicht die von wickwatch. wickwatch liest Balance und Equity in Abständen (standardmäßig alle 60 Sekunden), eine schnelle Bewegung kann ein Limit also zwischen zwei Messungen überschreiten; Werte, die sich nicht exakt messen ließen, sind als Schätzung markiert. Sieh den Verlustschutz als Sicherheitsnetz, nicht als Garantie.</p>
-      <p>Prop-Firms haben außerdem Regeln zu Automatisierung, Geräten und IP-Adressen. Sie unterscheiden sich von Firma zu Firma und ändern sich oft: Lies die <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/PROP-FIRMS.md">Hinweise zu Prop-Firm-Konten</a> (englisch) und die Bedingungen deiner Firma, bevor du ein Challenge- oder Funded-Konto anbindest.</p>
+      <p>Es zählen die Zahlen der Firma, nicht die von wickwatch. wickwatch liest Balance und Equity in Abständen (standardmäßig alle 60 Sekunden), eine schnelle Bewegung kann ein Limit also zwischen zwei Messungen überschreiten; Werte, die sich nicht exakt messen ließen, sind als Schätzung markiert. Der Verlustschutz greift höchstens einmal pro Handelstag, und solange alle Bots eines Kontos pausiert sind, werden seine offenen Positionen nicht überwacht. Sieh ihn als Sicherheitsnetz, nicht als Garantie.</p>
+      <p>Prop-Firms haben außerdem Regeln zu Automatisierung, Geräten und IP-Adressen. FTMO erlaubt zum Beispiel Bots, Fremdsoftware und VPS (Stand Oktober 2026). Solche Regeln unterscheiden sich von Firma zu Firma und ändern sich oft: Lies die <a href="https://github.com/wickwatch/wickwatch/blob/main/docs/PROP-FIRMS.md">Hinweise zu Prop-Firm-Konten</a> (englisch) und die Bedingungen deiner Firma, bevor du ein Challenge- oder Funded-Konto anbindest.</p>
       <div class="actions">
         <a class="btn btn-primary" href="../../de/#quick-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15l11.5-7.5z"/></svg>Schnellstart</a>
         <a class="btn btn-ghost" href="https://github.com/wickwatch/wickwatch/blob/main/docs/PROP-FIRMS.md">Hinweise zu Prop-Firms<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5h6v6"/><path d="M19.5 4.5l-8 8"/><path d="M17 13.5v5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a>
@@ -100,7 +99,6 @@
         <h2>Mehr</h2>
         <ul>
           <li><a href="../../de/ctrader-docker/">cTrader-cBots in Docker betreiben</a></li>
-          <li><a href="../../de/prop-firm-challenges/">Limits von Prop-Firm-Challenges</a></li>
           <li><a href="../../de/mcp/">KI-Assistenten über MCP</a></li>
           <li><a href="https://github.com/wickwatch/wickwatch/blob/main/docs/USER-GUIDE.md">Benutzerhandbuch</a></li>
         </ul>
@@ -110,7 +108,7 @@
 
   <footer>
     <div class="wrap">
-      <p>wickwatch ist ein Werkzeug zum Überwachen und Steuern, keine Anlageberatung. Trading ist mit Risiken verbunden; für deine Bots und Konten bist du selbst verantwortlich. cTrader ist eine Marke ihres jeweiligen Inhabers; wickwatch steht in keiner Verbindung zu Spotware und wird von Spotware nicht unterstützt. wickwatch enthält keine cTrader-Software; für die cTrader CLI gelten die Lizenzbedingungen von Spotware.</p>
+      <p>wickwatch ist ein Werkzeug zum Überwachen und Steuern, keine Anlageberatung. Trading ist mit Risiken verbunden; für deine Bots und Konten bist du selbst verantwortlich. cTrader ist eine Marke des jeweiligen Inhabers; wickwatch steht in keiner Verbindung zu Spotware und wird von Spotware nicht unterstützt. wickwatch enthält keine cTrader-Software; für die cTrader CLI gelten die Lizenzbedingungen von Spotware.</p>
       <nav aria-label="Links">
         <a href="https://github.com/wickwatch/wickwatch">GitHub</a>
         <a href="https://github.com/wickwatch/wickwatch/blob/main/CHANGELOG.md">Changelog</a>

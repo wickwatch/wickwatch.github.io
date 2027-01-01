@@ -11,10 +11,13 @@
   --site-hero: clamp(36px, 6vw, 56px);
   --site-width: 1120px;
   --site-gutter: var(--ww-space-4);
+  /* Longest line of running text. */
+  --site-measure: 64ch;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* The sticky header (64 px) must not cover the heading a section link jumps to. */
+html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -29,7 +32,8 @@ a { color: var(--ww-link); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--ww-focus); outline-offset: 2px; border-radius: var(--ww-radius-sm); }
 code, pre { font-family: var(--ww-font-mono); }
-h1, h2, h3 { font-family: var(--ww-font-display); line-height: 1.15; margin: 0; }
+h1, h2, h3 { font-family: var(--ww-font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+p, li { text-wrap: pretty; }
 h2 { font-size: var(--ww-size-3xl); }
 h3 { font-size: var(--ww-size-xl); }
 p { margin: 0; }
@@ -54,7 +58,7 @@ p { margin: 0; }
 .top .wrap { display: flex; align-items: center; gap: var(--ww-space-4); min-height: 64px; }
 .top .logo img { height: 28px; width: auto; }
 .top nav { display: flex; gap: var(--ww-space-5); margin-left: auto; }
-.top nav a { color: var(--ww-text-muted); text-decoration: none; font-size: var(--ww-size-md); }
+.top nav a { color: var(--ww-text-muted); text-decoration: none; font-size: var(--ww-size-md); display: inline-flex; align-items: center; min-height: var(--ww-touch-target); }
 .top nav a:hover { color: var(--ww-text); }
 .top .tools { display: flex; gap: var(--ww-space-2); align-items: center; }
 @media (max-width: 719px) { .top nav { display: none; } .top .tools { margin-left: auto; } }
@@ -94,7 +98,8 @@ p { margin: 0; }
 /* Hero */
 .hero { padding: var(--ww-space-12) 0 var(--ww-space-8); text-align: center; }
 .hero h1 { font-size: var(--site-hero); letter-spacing: -0.02em; max-width: 16ch; margin: 0 auto; }
-.hero h1 em { font-style: normal; color: var(--ww-accent); }
+/* The link colour is the amber that stays readable on the light background; in dark mode it is the accent. */
+.hero h1 em { font-style: normal; color: var(--ww-link); }
 .hero .lead { color: var(--ww-text-muted); font-size: var(--ww-size-xl); max-width: 62ch; margin: var(--ww-space-5) auto 0; }
 .hero .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ww-space-3); margin-top: var(--ww-space-8); }
 .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ww-space-2); margin-top: var(--ww-space-6); padding: 0; list-style: none; }
@@ -108,7 +113,6 @@ section { padding: var(--ww-space-12) 0; }
 section + section { border-top: 1px solid var(--ww-border); }
 .head { max-width: 64ch; margin-bottom: var(--ww-space-8); }
 .head p { color: var(--ww-text-muted); margin-top: var(--ww-space-3); }
-.eyebrow { font: 600 var(--ww-size-xs) var(--ww-font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ww-info); margin-bottom: var(--ww-space-2); }
 
 .grid { display: grid; gap: var(--ww-space-4); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .card { background: var(--ww-surface); border: 1px solid var(--ww-border); border-radius: var(--ww-radius-xl); padding: var(--ww-space-6); }
@@ -125,7 +129,7 @@ section + section { border-top: 1px solid var(--ww-border); }
   .feature.flip { grid-template-columns: 7fr 5fr; }
   .feature.flip .text { order: 2; }
 }
-.feature .text > p:not(.eyebrow), .phone .text > p:not(.eyebrow):not(.note) { color: var(--ww-text-muted); margin-top: var(--ww-space-3); }
+.feature .text > p, .phone .text > p:not(.note) { color: var(--ww-text-muted); margin-top: var(--ww-space-3); }
 .feature ul, .phone ul { margin: var(--ww-space-4) 0 0; padding-left: var(--ww-space-5); color: var(--ww-text-muted); font-size: var(--ww-size-md); }
 .feature li + li, .phone li + li { margin-top: var(--ww-space-1); }
 
@@ -144,8 +148,12 @@ section + section { border-top: 1px solid var(--ww-border); }
 }
 .code .copied:not(:empty)::before { content: "✓ "; white-space: pre; }
 .steps { margin: var(--ww-space-6) 0 0; padding-left: var(--ww-space-5); color: var(--ww-text-muted); }
+.steps, .note { max-width: var(--site-measure); }
 .steps li + li { margin-top: var(--ww-space-2); }
 .note { margin-top: var(--ww-space-6); color: var(--ww-text-muted); font-size: var(--ww-size-md); }
+
+/* On a phone the copy button gets a row of its own, so it covers no command text. */
+@media (max-width: 719px) { .code:has(.copy) pre { padding-top: calc(var(--ww-touch-target) + var(--ww-space-4)); padding-right: var(--ww-space-5); } }
 
 /* Support */
 .support { text-align: center; }
@@ -155,8 +163,11 @@ section + section { border-top: 1px solid var(--ww-border); }
 /* Footer */
 footer { border-top: 1px solid var(--ww-border); padding: var(--ww-space-10) 0; color: var(--ww-text-muted); font-size: var(--ww-size-sm); }
 footer .wrap { display: grid; gap: var(--ww-space-4); }
-footer nav { display: flex; flex-wrap: wrap; gap: var(--ww-space-5); }
+footer p { max-width: 100ch; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--ww-space-5); }
 footer a { color: var(--ww-text-muted); }
+/* Links in a row are targets of their own, not part of a sentence: full touch height. */
+footer nav a, .topic .more a { display: inline-flex; align-items: center; min-height: var(--ww-touch-target); }
 footer a:hover { color: var(--ww-text); }
 
 /* Legal notice and privacy policy */
@@ -164,22 +175,26 @@ footer a:hover { color: var(--ww-text); }
 .legal h1 { font-size: clamp(var(--ww-size-3xl), 7vw, var(--ww-size-4xl)); margin-top: var(--ww-space-10); overflow-wrap: break-word; hyphens: auto; }
 .legal h1:first-of-type { margin-top: var(--ww-space-6); }
 .legal h2 { font-size: var(--ww-size-xl); margin-top: var(--ww-space-8); }
-.legal p, .legal address { margin-top: var(--ww-space-3); color: var(--ww-text-muted); font-style: normal; max-width: 80ch; }
+.legal p, .legal address { margin-top: var(--ww-space-3); color: var(--ww-text-muted); font-style: normal; max-width: var(--site-measure); }
 .legal h1 + p, .legal address { color: var(--ww-text); }
 
 /* Topic pages */
-.topic .wrap { max-width: 860px; padding-top: var(--ww-space-10); padding-bottom: var(--ww-space-12); }
+/* As wide as the other pages; only running text keeps a readable line length. */
+.topic .wrap { padding-top: var(--ww-space-10); padding-bottom: var(--ww-space-12); }
 .topic .back { margin-bottom: var(--ww-space-8); font-size: var(--ww-size-md); }
 .topic h1 { font-size: clamp(var(--ww-size-3xl), 6vw, var(--ww-size-4xl)); letter-spacing: -0.02em; overflow-wrap: break-word; hyphens: auto; }
-.topic .lead { margin-top: var(--ww-space-5); font-size: var(--ww-size-xl); color: var(--ww-text-muted); }
+.topic .lead { margin-top: var(--ww-space-5); font-size: var(--ww-size-xl); color: var(--ww-text-muted); max-width: var(--site-measure); }
+.topic p, .topic .wrap > ul, .topic .wrap > ol { max-width: var(--site-measure); }
 .topic h2 { font-size: var(--ww-size-2xl); margin-top: var(--ww-space-10); }
-.topic p:not(.eyebrow):not(.back):not(.lead), .topic ul, .topic ol { margin-top: var(--ww-space-3); color: var(--ww-text-muted); }
+.topic p:not(.back):not(.lead), .topic ul, .topic ol { margin-top: var(--ww-space-3); color: var(--ww-text-muted); }
 .topic ul, .topic ol { margin-bottom: 0; padding-left: var(--ww-space-5); }
 .topic li + li { margin-top: var(--ww-space-2); }
 .topic strong { color: var(--ww-text); }
+/* The mono font ships in regular only; the text colour carries the emphasis instead of a faked bold. */
+.topic strong code { font-weight: 400; }
 .topic .shot { margin-top: var(--ww-space-6); }
 .topic .actions { display: flex; flex-wrap: wrap; gap: var(--ww-space-3); margin-top: var(--ww-space-8); }
 .topic .more { margin-top: var(--ww-space-12); padding-top: var(--ww-space-6); border-top: 1px solid var(--ww-border); }
 .topic .more h2 { font-size: var(--ww-size-xl); margin-top: 0; }
-.topic .more ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ww-space-2) var(--ww-space-5); }
+.topic .more ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--ww-space-5); }
 .topic .more li + li { margin-top: 0; }

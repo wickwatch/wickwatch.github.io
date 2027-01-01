@@ -63,7 +63,6 @@
     <section id="features">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">{{t:features.eyebrow}}</p>
           <h2>{{t:features.title}}</h2>
           <p>{{t:features.intro}}</p>
         </div>
@@ -85,7 +84,6 @@
       <div class="wrap showcase">
         <div class="feature">
           <div class="text">
-            <p class="eyebrow">{{t:showcase.instance.eyebrow}}</p>
             <h2 id="showcase-instance">{{t:showcase.instance.title}}</h2>
             <p>{{t:showcase.instance.text}}</p>
             <ul>
@@ -99,7 +97,6 @@
         </div>
         <div class="feature flip">
           <div class="text">
-            <p class="eyebrow">{{t:showcase.account.eyebrow}}</p>
             <h2>{{t:showcase.account.title}}</h2>
             <p>{{t:showcase.account.text}}</p>
             <ul>
@@ -112,7 +109,6 @@
         </div>
         <div class="phone">
           <div class="text">
-            <p class="eyebrow">{{t:showcase.phone.eyebrow}}</p>
             <h2>{{t:showcase.phone.title}}</h2>
             <p>{{t:showcase.phone.text}}</p>
             <ul>
@@ -129,7 +125,6 @@
     <section id="how-it-works">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">{{t:how.eyebrow}}</p>
           <h2>{{t:how.title}}</h2>
           <p>{{t:how.intro}}</p>
         </div>
@@ -145,14 +140,12 @@
     <section id="quick-start">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">{{t:start.eyebrow}}</p>
           <h2>{{t:start.title}}</h2>
           <p>{{t:start.intro}}</p>
         </div>
         <div class="code">
-          <pre><code id="quick-start-command">docker run --rm -p 3000:3000 \
+          <pre><code id="quick-start-command">docker run --rm -p 127.0.0.1:3000:3000 \
   -e MASTER_KEY="$(openssl rand -base64 32)" \
-  -v wickwatch-data:/app/data \
   ghcr.io/wickwatch/wickwatch:{{version}}</code></pre>
           <button class="chip copy" type="button" data-copy="quick-start-command" data-label-done="{{t:start.copied}}" aria-label="{{t:start.copy}}" data-tip="{{t:start.copy}}">{{icon:duplicate}}</button>
           <span class="copied" role="status" data-copy-status></span>
@@ -169,7 +162,6 @@
     <section id="guides">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">{{t:guides.eyebrow}}</p>
           <h2>{{t:guides.title}}</h2>
           <p>{{t:guides.intro}}</p>
         </div>
@@ -184,7 +176,6 @@
     <section id="support" class="support">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">{{t:support.eyebrow}}</p>
           <h2>{{t:support.title}}</h2>
           <p>{{t:support.text}}</p>
         </div>

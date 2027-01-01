@@ -23,14 +23,14 @@ wickwatch watches and controls bots; it does not trade by itself, contains no st
 ## Quick start
 
 ```sh
-docker run --rm -p 3000:3000 -e MASTER_KEY="$(openssl rand -base64 32)" -v wickwatch-data:/app/data ghcr.io/wickwatch/wickwatch:{{version}}
+docker run --rm -p 127.0.0.1:3000:3000 -e MASTER_KEY="$(openssl rand -base64 32)" ghcr.io/wickwatch/wickwatch:{{version}}
 ```
 
 The image starts with a demo adapter (fake accounts, instances, positions and logs), so no broker or bots are needed to try it.
 
 ## Guides
 
-- [Run cTrader cBots in Docker, with a dashboard]({{siteUrl}}/ctrader-docker/): what wickwatch does with the bots, the two ways to define them, what is needed
+- [cTrader in Docker: run cBots with the cTrader CLI]({{siteUrl}}/ctrader-docker/): step-by-step guide with docker run and Compose, restart policies and common errors, then what wickwatch adds
 - [Prop-firm challenge limits]({{siteUrl}}/prop-firm-challenges/): challenge profiles, alerts, the loss guard and its limits
 - [AI assistants through MCP]({{siteUrl}}/mcp/): what the read-only MCP endpoint offers and how to connect a client
 

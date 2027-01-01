@@ -201,7 +201,9 @@ render(read("src/legal.html"), LANGS.find((l) => l.code === "de"), "impressum/in
 
 // Topic pages: src/topic.html around the topic's body; "topic.@." in it stands for the topic's strings.
 for (const topic of TOPICS) {
-  const template = read("src/topic.html").replace("{{topicBody}}", read(`src/topics/${topic.key}.html`).trimEnd()).replaceAll("topic.@.", `topic.${topic.key}.`);
+  const template = read("src/topic.html").replace("{{topicBody}}", read(`src/topics/${topic.key}.html`).trimEnd()).replaceAll("topic.@.", `topic.${topic.key}.`)
+    // "More" links to the other pages, not to the page itself.
+    .replace(new RegExp(`\\n *<li><a href="\\{\\{home\\}\\}${topic.slug}/">.*?</li>`), "");
   for (const lang of LANGS) {
     render(template, lang, `${lang.dir}${topic.slug}/index.html`, `${topic.slug}/`, { jsonLd: topicJsonLd(lang, strings[lang.code], topic) });
   }
