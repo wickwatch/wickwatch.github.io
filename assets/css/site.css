@@ -152,8 +152,15 @@ section + section { border-top: 1px solid var(--ww-border); }
 .steps li + li { margin-top: var(--ww-space-2); }
 .note { margin-top: var(--ww-space-6); color: var(--ww-text-muted); font-size: var(--ww-size-md); }
 
-/* On a phone the copy button gets a row of its own, so it covers no command text. */
-@media (max-width: 719px) { .code:has(.copy) pre { padding-top: calc(var(--ww-touch-target) + var(--ww-space-4)); padding-right: var(--ww-space-5); } }
+/* On a phone the copy button is a labelled bar below the command, so it covers no text and leaves no gap above it. */
+@media (max-width: 719px) {
+  .code pre { padding: var(--ww-space-4); }
+  .code .copy { position: static; width: 100%; border: 0; border-top: 1px solid var(--ww-border); border-radius: 0 0 var(--ww-radius-lg) var(--ww-radius-lg); background: none; }
+  .code .copy::after, .code .copy:hover::after, .code .copy:focus-visible::after {
+    content: attr(aria-label); position: static; padding: 0; border: 0; background: none; font: 600 var(--ww-size-md) var(--ww-font-body);
+  }
+  .code .copied:not(:empty) { top: auto; bottom: 0; right: 0; border-radius: 0 0 var(--ww-radius-lg) 0; }
+}
 
 /* Support */
 .support { text-align: center; }
