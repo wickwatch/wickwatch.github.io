@@ -45,6 +45,9 @@
   "features.api.title": "API und KI-Assistenten",
   "features.api.text": "Eine REST-API mit OpenAPI-Doku und API-Tokens für deine Skripte. KI-Assistenten, die das Model Context Protocol (MCP) sprechen, können Konten, Challenge-Limits, Statistik, Trades, Instanzen, Logs und Meldungen lesen. So kannst du sie fragen, ob deine Bots laufen. Sie lesen nur und können nichts starten, stoppen oder handeln.",
 
+  "video.title": "wickwatch in 40 Sekunden",
+  "video.text": "Ohne Ton und mit Demo-Daten: die Übersicht aller Konten und Bots, eine Challenge mit ihren Limits, ein Bot mit Ergebnis und Live-Log, die Statistik mit Heatmap nach Wochentag und Uhrzeit und ein Notstopp.",
+
   "showcase.instance.title": "Jede Instanz im Detail",
   "showcase.instance.text": "Kennzahlen, realisierte P&L-Kurve und Live-Log nebeneinander; darunter offene Positionen, Pending Orders und die Trade-Historie mit Risiko in % und R pro Trade.",
   "showcase.instance.item1": "Kennzahlen für 7, 30 oder 90 Tage: Trades, Trefferquote, Profit-Faktor, durchschnittlicher Gewinn und Verlust, Netto-Ergebnis und R",
