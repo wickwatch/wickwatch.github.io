@@ -45,6 +45,9 @@
   "features.api.title": "API and AI assistants",
   "features.api.text": "A REST API with OpenAPI docs and API tokens for your scripts. AI assistants that speak the Model Context Protocol (MCP) can read accounts, challenge limits, statistics, trades, instances, logs and alerts, so you can ask them whether your bots are running. They can only read, never start, stop or trade.",
 
+  "video.title": "wickwatch in 40 seconds",
+  "video.text": "Without sound and with demo data: the overview of all accounts and bots, a challenge with its limits, a bot with its results and live log, the statistics with the weekday and time heatmap, and an emergency stop.",
+
   "showcase.instance.title": "Every instance in detail",
   "showcase.instance.text": "Key figures, the realised P&L curve and the live log side by side; below them open positions, pending orders and the trade history with risk in % and R per trade.",
   "showcase.instance.item1": "Key figures for 7, 30 or 90 days: trades, win rate, profit factor, average win and loss, net result and R",

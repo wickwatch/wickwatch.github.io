@@ -120,6 +120,8 @@ section + section { border-top: 1px solid var(--ww-border); }
 .card h3 svg { width: 22px; height: 22px; color: var(--ww-accent); flex: none; }
 .card p { color: var(--ww-text-muted); margin-top: var(--ww-space-3); font-size: var(--ww-size-md); }
 
+.demo { display: block; width: 100%; height: auto; border: 1px solid var(--ww-border); border-radius: var(--ww-radius-xl); background: var(--ww-surface); }
+
 .showcase { display: grid; gap: var(--ww-space-12); }
 /* The spacing scale ends at 48 px; side-by-side screenshots need twice that to read as separate blocks. */
 @media (min-width: 960px) { .showcase { gap: calc(var(--ww-space-12) * 2); } }

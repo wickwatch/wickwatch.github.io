@@ -81,6 +81,18 @@
       </div>
     </section>
 
+    <section id="video">
+      <div class="wrap">
+        <div class="head">
+          <h2>{{t:video.title}}</h2>
+          <p id="video-text">{{t:video.text}}</p>
+        </div>
+        <video class="demo" controls muted playsinline preload="none" width="1920" height="1080" poster="{{root}}assets/video/demo-{{lang}}.webp" aria-label="{{t:video.title}}" aria-describedby="video-text">
+          <source src="{{root}}assets/video/demo-{{lang}}.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
     <section aria-labelledby="showcase-instance">
       <div class="wrap showcase">
         <div class="feature">
